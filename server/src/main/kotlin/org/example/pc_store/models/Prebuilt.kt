@@ -8,7 +8,7 @@ sealed class Prebuilt (
     description: String,
     price: Float,
     stock: Int
-) : Product(id, name, description, price, stock) {
+) {
     class Brand(
         id: Long,
         name: String,
