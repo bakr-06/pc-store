@@ -7,7 +7,7 @@ sealed class Component(
     price: Float,
     // val image: Image,
     stock: Int,
-) {
+): Product(id, name, description, price, stock) {
     class Cpu(
         id: Long,
         name: String,

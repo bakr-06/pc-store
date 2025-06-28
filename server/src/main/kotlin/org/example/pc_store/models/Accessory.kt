@@ -8,7 +8,7 @@ sealed class Accessory(
     description: String,
     price: Float,
     stock: Int,
-) {
+) : Product(id, name, description, price, stock) {
     class Keyboard(
         id: Long,
         name: String,
