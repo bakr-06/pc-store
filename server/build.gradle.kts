@@ -24,9 +24,9 @@ dependencies {
     implementation(libs.ktor.server.content.negotation)
     implementation(libs.ktor.serialization.kotlinx.json)
     implementation(libs.postgresql)
-    implementation(libs.h2)
     implementation(libs.exposed.core)
     implementation(libs.exposed.jdbc)
     implementation(libs.exposed.dao)
+    implementation(libs.exposed.kotlin.datetime)
     implementation(libs.ktor.server.host.common)
 }
