@@ -19,6 +19,8 @@ import org.example.pc_store.db.tables.UserPaymentMethod
 import org.example.pc_store.db.tables.UserReview
 import org.jetbrains.exposed.sql.Database
 import org.jetbrains.exposed.sql.SchemaUtils
+import org.jetbrains.exposed.sql.Slf4jSqlDebugLogger
+import org.jetbrains.exposed.sql.addLogger
 import org.jetbrains.exposed.sql.transactions.transaction
 
 fun main() {
@@ -32,6 +34,7 @@ fun main() {
             User, UserPaymentMethod, PaymentType, Address, Country, ShopOrder, OrderLine, OrderStatus,
             ShippingMethod, ProductConfiguration, ShoppingCart, UserReview,
         )
+        addLogger(Slf4jSqlDebugLogger)
     }
     embeddedServer(Netty, port = SERVER_PORT, host = "0.0.0.0", module = Application::module)
         .start(wait = true)
