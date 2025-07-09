@@ -3,7 +3,7 @@ package org.example.pc_store.models.db
 import org.jetbrains.exposed.dao.id.IntIdTable
 import org.jetbrains.exposed.sql.kotlin.datetime.date
 
-object ShopOrder : IntIdTable("shop_order") {
+object Order : IntIdTable("shop_order") {
     val userId = reference("user_id", User.id)
     val orderDate = date("order_date")
     val paymentMethodId = reference("payment_method_id", UserPaymentMethod.id)
@@ -11,7 +11,7 @@ object ShopOrder : IntIdTable("shop_order") {
 
 object OrderLine : IntIdTable("order_line") {
     val productItemId = reference("product_item_id", ProductItem.id)
-    val orderId = reference("order_id", ShopOrder.id)
+    val orderId = reference("order_id", Order.id)
     val quantity = integer("quantity")
     val price = float("price")
 }

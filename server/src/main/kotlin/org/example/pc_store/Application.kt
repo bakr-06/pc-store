@@ -12,7 +12,7 @@ import org.example.pc_store.models.db.OrderStatus
 import org.example.pc_store.models.db.PaymentType
 import org.example.pc_store.models.db.ProductConfiguration
 import org.example.pc_store.models.db.ShippingMethod
-import org.example.pc_store.models.db.ShopOrder
+import org.example.pc_store.models.db.Order
 import org.example.pc_store.models.db.ShoppingCart
 import org.example.pc_store.models.db.User
 import org.example.pc_store.models.db.UserPaymentMethod
@@ -31,7 +31,7 @@ fun main() {
     )
     transaction {
         SchemaUtils.create(
-            User, UserPaymentMethod, PaymentType, Address, Country, ShopOrder, OrderLine, OrderStatus,
+            User, UserPaymentMethod, PaymentType, Address, Country, Order, OrderLine, OrderStatus,
             ShippingMethod, ProductConfiguration, ShoppingCart, UserReview,
         )
         addLogger(Slf4jSqlDebugLogger)

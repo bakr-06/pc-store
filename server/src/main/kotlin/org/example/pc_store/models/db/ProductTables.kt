@@ -19,7 +19,7 @@ object Product : IntIdTable("product") {
 
 object ProductCategory: IntIdTable("product_category") {
     val parentCategoryId = reference("parent_category_id", id)
-    val orderId = reference("order_id", ShopOrder.id)
+    val orderId = reference("order_id", Order.id)
     val categoryName = varchar("category_name", 255)
 }
 
