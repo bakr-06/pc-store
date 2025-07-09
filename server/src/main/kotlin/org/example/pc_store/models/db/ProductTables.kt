@@ -1,4 +1,4 @@
-package org.example.pc_store.db.tables
+package org.example.pc_store.models.db
 
 import org.jetbrains.exposed.dao.id.IntIdTable
 import org.jetbrains.exposed.sql.Table

@@ -23,6 +23,7 @@ dependencies {
     implementation(projects.shared)
     implementation(libs.ktor.server.content.negotation)
     implementation(libs.ktor.serialization.kotlinx.json)
+    implementation(libs.ktor.server.auth)
     implementation(libs.postgresql)
     implementation(libs.exposed.core)
     implementation(libs.exposed.jdbc)
