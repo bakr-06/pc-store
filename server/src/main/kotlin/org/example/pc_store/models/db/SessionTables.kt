@@ -11,5 +11,5 @@ object ShoppingCartTable : IntIdTable("shopping_cart") {
 object UserReviewTable : IntIdTable("user_review") {
     val userId = reference("user_id", UserTable.id)
     val orderedProductId = reference("ordered_product_id", ProductTable.id)
-    val ratingValue = short("rating_value")
+    val ratingValue = decimal("rating_value", 2, 1).check { it.between(1.0, 5.0) }
 }
