@@ -5,22 +5,8 @@ import io.ktor.server.engine.*
 import io.ktor.server.netty.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
-import org.example.pc_store.models.db.Address
-import org.example.pc_store.models.db.Country
-import org.example.pc_store.models.db.OrderLine
-import org.example.pc_store.models.db.OrderStatus
-import org.example.pc_store.models.db.PaymentType
-import org.example.pc_store.models.db.ProductConfiguration
-import org.example.pc_store.models.db.ShippingMethod
-import org.example.pc_store.models.db.Order
-import org.example.pc_store.models.db.ShoppingCart
-import org.example.pc_store.models.db.User
-import org.example.pc_store.models.db.UserPaymentMethod
-import org.example.pc_store.models.db.UserReview
-import org.jetbrains.exposed.sql.Database
-import org.jetbrains.exposed.sql.SchemaUtils
-import org.jetbrains.exposed.sql.Slf4jSqlDebugLogger
-import org.jetbrains.exposed.sql.addLogger
+import org.example.pc_store.models.db.*
+import org.jetbrains.exposed.sql.*
 import org.jetbrains.exposed.sql.transactions.transaction
 
 fun main() {
@@ -31,10 +17,14 @@ fun main() {
     )
     transaction {
         SchemaUtils.create(
-            User, UserPaymentMethod, PaymentType, Address, Country, Order, OrderLine, OrderStatus,
-            ShippingMethod, ProductConfiguration, ShoppingCart, UserReview,
+            UserTable, UserPaymentMethodTable, PaymentTypeTable, AddressTable, CountryTable, OrderTable, OrderLineTable, OrderStatusTable,
+            ShippingMethod, ProductConfigurationTable, ShoppingCartTable, UserReviewTable,
         )
         addLogger(Slf4jSqlDebugLogger)
+    }
+    println("hello")
+    transaction {
+        UserTable.selectAll().forEach { println("${it::class}: $it") }
     }
     embeddedServer(Netty, port = SERVER_PORT, host = "0.0.0.0", module = Application::module)
         .start(wait = true)

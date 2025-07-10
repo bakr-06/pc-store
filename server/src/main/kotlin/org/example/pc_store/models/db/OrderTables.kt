@@ -3,20 +3,20 @@ package org.example.pc_store.models.db
 import org.jetbrains.exposed.dao.id.IntIdTable
 import org.jetbrains.exposed.sql.kotlin.datetime.date
 
-object Order : IntIdTable("shop_order") {
-    val userId = reference("user_id", User.id)
+object OrderTable : IntIdTable("shop_order") {
+    val userId = reference("user_id", UserTable.id)
     val orderDate = date("order_date")
-    val paymentMethodId = reference("payment_method_id", UserPaymentMethod.id)
+    val paymentMethodId = reference("payment_method_id", UserPaymentMethodTable.id)
 }
 
-object OrderLine : IntIdTable("order_line") {
-    val productItemId = reference("product_item_id", ProductItem.id)
-    val orderId = reference("order_id", Order.id)
+object OrderLineTable : IntIdTable("order_line") {
+    val productItemId = reference("product_item_id", ProductItemTable.id)
+    val orderId = reference("order_id", OrderTable.id)
     val quantity = integer("quantity")
     val price = float("price")
 }
 
-object OrderStatus : IntIdTable("order_status") {
+object OrderStatusTable : IntIdTable("order_status") {
     val status = varchar("status", 255)
 }
 
