@@ -4,7 +4,7 @@ import org.jetbrains.exposed.dao.id.IntIdTable
 
 object ShoppingCartTable : IntIdTable("shopping_cart") {
     val userId = reference("user_id", UserTable.id)
-    val productItemId = reference("product_item_id", ProductCategoryTable.id)
+    val productItemId = reference("product_item_id", ProductItemTable.id)
     val quantity = integer("quantity")
 }
 
