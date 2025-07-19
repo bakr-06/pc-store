@@ -2,6 +2,7 @@ package org.example.pc_store.repositories
 
 import org.example.pc_store.models.dto.ProductRequest
 import org.example.pc_store.models.dto.ProductResponse
+import org.example.pc_store.models.dto.ReviewDto
 
 interface ProductRepository {
 
@@ -16,5 +17,11 @@ interface ProductRepository {
     fun updateProduct(id: Int, productRequest: ProductRequest)
 
     fun deleteProduct(id: Int): Int
+
+    fun getProductReviews(id: Int): List<ReviewDto>
+
+    fun createReview(reviewDto: ReviewDto)
+
+    fun deleteReview(id: Int): Int
 
 }

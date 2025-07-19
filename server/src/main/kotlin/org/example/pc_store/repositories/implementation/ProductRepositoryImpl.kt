@@ -2,14 +2,18 @@ package org.example.pc_store.repositories.implementation
 
 import org.example.pc_store.models.db.ProductItemTable
 import org.example.pc_store.models.db.ProductTable
+import org.example.pc_store.models.db.UserReviewTable
+import org.example.pc_store.models.db.UserReviewTable.ratingValue
 import org.example.pc_store.models.dto.ProductRequest
 import org.example.pc_store.models.dto.ProductResponse
+import org.example.pc_store.models.dto.ReviewDto
 import org.example.pc_store.repositories.ProductRepository
 import org.jetbrains.exposed.sql.JoinType
 import org.jetbrains.exposed.sql.SqlExpressionBuilder.eq
 import org.jetbrains.exposed.sql.deleteWhere
 import org.jetbrains.exposed.sql.insert
 import org.jetbrains.exposed.sql.selectAll
+import java.math.BigDecimal
 
 class ProductRepositoryImpl : ProductRepository {
     override fun getAllProducts(): List<ProductResponse> =
@@ -89,4 +93,28 @@ class ProductRepositoryImpl : ProductRepository {
     }
 
     override fun deleteProduct(id: Int) = ProductTable.deleteWhere { ProductTable.id eq id }
+
+    override fun getProductReviews(id: Int): List<ReviewDto> =
+        UserReviewTable
+            .selectAll()
+            .where { UserReviewTable.orderedProductId eq id }
+            .map {
+                ReviewDto(
+                    id = it[UserReviewTable.id].value,
+                    userId = it[UserReviewTable.userId].value,
+                    orderedProductId = it[UserReviewTable.orderedProductId].value,
+                    ratingValue = it[ratingValue].toDouble(),
+                )
+            }
+
+
+    override fun createReview(reviewDto: ReviewDto) {
+        UserReviewTable.insert {
+            it[userId] = reviewDto.userId
+            it[orderedProductId] = reviewDto.orderedProductId
+            it[ratingValue] = BigDecimal(reviewDto.ratingValue)
+        }
+    }
+
+    override fun deleteReview(id: Int): Int = UserReviewTable.deleteWhere { UserReviewTable.id eq id }
 }

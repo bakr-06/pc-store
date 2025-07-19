@@ -6,6 +6,7 @@ import io.ktor.server.request.receive
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import org.example.pc_store.models.dto.ProductRequest
+import org.example.pc_store.models.dto.ReviewDto
 import org.example.pc_store.services.ProductService
 
 fun Application.productRoutes(productService: ProductService) {
@@ -62,16 +63,25 @@ fun Application.productRoutes(productService: ProductService) {
             /**
              * Add a review to a product
              */
-            post("/{id}/reviews") {}
+            post("/{id}/reviews") {
+                val review = call.receive<ReviewDto>()
+                productService.addReview(review)
+            }
             /**
              * Get reviews for a product
              */
-            get("/{id}/reviews") {}
+            get("/{id}/reviews") {
+                val productId = call.parameters["id"] ?: return@get call.respond(HttpStatusCode.BadRequest)
+                productService.getProductReviews(productId.toInt())
+            }
             /**
              * Delete a review on a product
              * Admin only
              */
-            delete("/{id}/reviews/{reviewId}") { }
+            delete("/{id}/reviews/{reviewId}") {
+                val reviewId = call.parameters["reviewId"] ?: return@delete call.respond(HttpStatusCode.BadRequest)
+                productService.deleteReview(reviewId.toInt())
+            }
         }
     }
 }
