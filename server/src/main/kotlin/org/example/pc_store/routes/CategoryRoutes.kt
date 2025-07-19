@@ -32,7 +32,10 @@ fun Application.categoryRoutes(categoryService: CategoryService) {
                 val category = call.receive<CategoryDto>()
                 categoryService.createCategory(category)
             }
-            delete("/{id}") {}
+            delete("/{id}") {
+                val categoryId = call.parameters["id"] ?: return@delete call.respond(HttpStatusCode.BadRequest)
+                categoryService.deleteCategory(categoryId.toInt())
+            }
 
             patch("/{id}") {
                 val categoryId = call.parameters["id"] ?: return@patch call.respond(HttpStatusCode.BadRequest)

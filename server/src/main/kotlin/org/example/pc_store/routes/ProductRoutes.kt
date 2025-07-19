@@ -27,7 +27,8 @@ fun Application.productRoutes(productService: ProductService) {
              */
             get("/{id}") {
                 val id = call.parameters["id"] ?: return@get call.respond(HttpStatusCode.BadRequest)
-                val product = productService.getProductById(id.toInt()) ?: return@get call.respond(HttpStatusCode.NotFound)
+                val product =
+                    productService.getProductById(id.toInt()) ?: return@get call.respond(HttpStatusCode.NotFound)
                 call.respond(product)
             }
             // Admin endpoints
@@ -58,9 +59,7 @@ fun Application.productRoutes(productService: ProductService) {
                 productService.deleteProduct(id.toInt())
                 call.respond(HttpStatusCode.OK)
             }
-
-            // TODO: Reviews
-            /**
+            /*
              * Add a review to a product
              */
             post("/{id}/reviews") {

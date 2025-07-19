@@ -3,7 +3,6 @@ package org.example.pc_store.repositories.implementation
 import org.example.pc_store.models.db.ProductCategoryTable
 import org.example.pc_store.models.db.ProductCategoryTable.categoryName
 import org.example.pc_store.models.db.ProductCategoryTable.parentCategoryId
-import org.example.pc_store.models.db.ProductTable
 import org.example.pc_store.models.dto.CategoryDto
 import org.example.pc_store.repositories.CategoryRepository
 import org.jetbrains.exposed.sql.SqlExpressionBuilder.eq
@@ -41,7 +40,7 @@ class CategoryRepositoryImpl : CategoryRepository {
     override fun getCategoryById(categoryId: Int): CategoryDto? =
         ProductCategoryTable
             .selectAll()
-            .where { ProductTable.id eq categoryId }
+            .where { ProductCategoryTable.id eq categoryId }
             .map {
                 CategoryDto(
                     id = it[ProductCategoryTable.id].value,
@@ -60,11 +59,11 @@ class CategoryRepositoryImpl : CategoryRepository {
     }
 
     override fun updateCategory(categoryId: Int, category: CategoryDto) {
-        ProductTable.update({ ProductTable.id eq categoryId }) {
+        ProductCategoryTable.update({ ProductCategoryTable.id eq categoryId }) {
             it[parentCategoryId] = category.parentCategoryId
             it[categoryName] = category.categoryName
         }
     }
 
-    override fun deleteCategory(id: Int) = ProductTable.deleteWhere { ProductTable.id eq id }
+    override fun deleteCategory(id: Int) = ProductCategoryTable.deleteWhere { ProductCategoryTable.id eq id }
 }
