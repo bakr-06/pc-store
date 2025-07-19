@@ -6,8 +6,14 @@ import io.ktor.server.netty.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import org.example.pc_store.models.db.*
-import org.jetbrains.exposed.sql.*
+import org.example.pc_store.routes.productRoutes
+import org.example.pc_store.services.ProductService
+import org.jetbrains.exposed.sql.Database
+import org.jetbrains.exposed.sql.SchemaUtils
+import org.jetbrains.exposed.sql.Slf4jSqlDebugLogger
+import org.jetbrains.exposed.sql.addLogger
 import org.jetbrains.exposed.sql.transactions.transaction
+import org.koin.ktor.ext.inject
 
 fun main() {
     Database.connect(
@@ -22,16 +28,17 @@ fun main() {
         )
         addLogger(Slf4jSqlDebugLogger)
     }
-    println("hello")
-    transaction {
-        UserTable.selectAll().forEach { println("${it::class}: $it") }
-    }
     embeddedServer(Netty, port = SERVER_PORT, host = "0.0.0.0", module = Application::module)
         .start(wait = true)
 }
 
 fun Application.module() {
+    configureKoin()
     configureSerialization()
+
+    val productService by inject<ProductService>()
+    productRoutes(productService)
+
     routing {
         get("/") {
             call.respondText("Ktor: ${Greeting().greet()}")

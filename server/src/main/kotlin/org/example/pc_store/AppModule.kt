@@ -1,0 +1,13 @@
+package org.example.pc_store
+
+import org.example.pc_store.repositories.ProductRepository
+import org.example.pc_store.repositories.implementation.ProductRepositoryImpl
+import org.example.pc_store.services.ProductService
+import org.koin.core.module.dsl.bind
+import org.koin.core.module.dsl.singleOf
+import org.koin.dsl.module
+
+val appModule = module {
+    singleOf(::ProductRepositoryImpl) { bind<ProductRepository>() }
+    singleOf(::ProductService)
+}
