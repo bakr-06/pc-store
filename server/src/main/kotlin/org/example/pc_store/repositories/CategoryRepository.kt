@@ -12,7 +12,7 @@ interface CategoryRepository {
 
     fun createCategory(category: CategoryDto)
 
-    fun updateCategory(category: CategoryDto)
+    fun updateCategory(categoryId: Int, category: CategoryDto)
 
-    fun deleteCategory(category: CategoryDto): Int
+    fun deleteCategory(id: Int): Int
 }

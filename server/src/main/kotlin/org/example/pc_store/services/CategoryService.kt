@@ -25,9 +25,9 @@ class CategoryService(private val repository: CategoryRepository) {
             repository.createCategory(categoryDto)
         }
 
-    fun updateCategory(categoryDto: CategoryDto) =
+    fun updateCategory(categoryId: Int, categoryDto: CategoryDto) =
         transaction {
-            repository.updateCategory(categoryDto)
+            repository.updateCategory(categoryId, categoryDto)
         }
 
     fun deleteCategory(categoryId: Int) = transaction { repository.deleteCategory(categoryId) }

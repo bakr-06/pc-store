@@ -59,12 +59,12 @@ class CategoryRepositoryImpl : CategoryRepository {
             }
     }
 
-    override fun updateCategory(category: CategoryDto) {
-        ProductTable.update({ ProductTable.id eq category.id }) {
+    override fun updateCategory(categoryId: Int, category: CategoryDto) {
+        ProductTable.update({ ProductTable.id eq categoryId }) {
             it[parentCategoryId] = category.parentCategoryId
             it[categoryName] = category.categoryName
         }
     }
 
-    override fun deleteCategory(category: CategoryDto) = ProductTable.deleteWhere { ProductTable.id eq category.id }
+    override fun deleteCategory(id: Int) = ProductTable.deleteWhere { ProductTable.id eq id }
 }

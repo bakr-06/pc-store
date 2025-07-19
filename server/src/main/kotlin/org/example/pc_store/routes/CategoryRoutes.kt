@@ -1,0 +1,44 @@
+package org.example.pc_store.routes
+
+import io.ktor.http.*
+import io.ktor.server.application.*
+import io.ktor.server.request.*
+import io.ktor.server.response.*
+import io.ktor.server.routing.*
+import org.example.pc_store.models.dto.CategoryDto
+import org.example.pc_store.services.CategoryService
+
+fun Application.categoryRoutes(categoryService: CategoryService) {
+    routing {
+        route("/categories") {
+            /**
+             * Get products categories
+             */
+            get {
+                call.respond(categoryService.getAllCategories())
+            }
+            get("/{id}") {
+                val categoryId = call.parameters["id"] ?: return@get call.respond(HttpStatusCode.BadRequest)
+                val category = categoryService.getCategoryById(categoryId.toInt()) ?: return@get call.respond(
+                    HttpStatusCode.NotFound
+                )
+                call.respond(category)
+            }
+            get("/{id}/subcategories") {
+                val categoryId = call.parameters["id"] ?: return@get call.respond(HttpStatusCode.BadRequest)
+                call.respond(call.respond(categoryService.getSubcategories(categoryId.toInt())))
+            }
+            post {
+                val category = call.receive<CategoryDto>()
+                categoryService.createCategory(category)
+            }
+            delete("/{id}") {}
+
+            patch("/{id}") {
+                val categoryId = call.parameters["id"] ?: return@patch call.respond(HttpStatusCode.BadRequest)
+                val category = call.receive<CategoryDto>()
+                categoryService.updateCategory(categoryId.toInt(), category)
+            }
+        }
+    }
+}

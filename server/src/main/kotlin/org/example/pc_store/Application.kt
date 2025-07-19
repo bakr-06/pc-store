@@ -6,7 +6,9 @@ import io.ktor.server.netty.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import org.example.pc_store.models.db.*
+import org.example.pc_store.routes.categoryRoutes
 import org.example.pc_store.routes.productRoutes
+import org.example.pc_store.services.CategoryService
 import org.example.pc_store.services.ProductService
 import org.jetbrains.exposed.sql.Database
 import org.jetbrains.exposed.sql.SchemaUtils
@@ -38,6 +40,9 @@ fun Application.module() {
 
     val productService by inject<ProductService>()
     productRoutes(productService)
+
+    val categoryService by inject<CategoryService>()
+    categoryRoutes(categoryService)
 
     routing {
         get("/") {
