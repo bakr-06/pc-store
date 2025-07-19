@@ -22,7 +22,7 @@ fun Application.orderRoutes() {
             /**
              * Change order status
              */
-            patch("/{id}/status") {}
+            post("/{id}/status") {}
         }
     }
 }
