@@ -1,11 +1,13 @@
 package org.example.pc_store.models.db
 
 import org.jetbrains.exposed.dao.id.IntIdTable
+import org.jetbrains.exposed.sql.ReferenceOption
 import org.jetbrains.exposed.sql.Table
 
 
+// TODO: Add image attribute
 object ProductItemTable: IntIdTable("product_item") {
-    val productId = reference("product_id", ProductTable.id)
+    val productId = reference("product_id", ProductTable.id, onDelete = ReferenceOption.CASCADE)
     val sku = varchar("sku", 16)
     val quantity = integer("quantity")
     val price = float("price")
@@ -18,8 +20,7 @@ object ProductTable : IntIdTable("product") {
 }
 
 object ProductCategoryTable: IntIdTable("product_category") {
-    val parentCategoryId = reference("parent_category_id", id)
-    val orderId = reference("order_id", OrderTable.id)
+    val parentCategoryId = optReference("parent_category_id", id)
     val categoryName = varchar("category_name", 255)
 }
 

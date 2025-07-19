@@ -1,37 +1,64 @@
 package org.example.pc_store.routes
 
-import io.ktor.server.application.Application
-import io.ktor.server.routing.delete
-import io.ktor.server.routing.get
-import io.ktor.server.routing.patch
-import io.ktor.server.routing.post
-import io.ktor.server.routing.route
-import io.ktor.server.routing.routing
+import io.ktor.http.*
+import io.ktor.server.application.*
+import io.ktor.server.request.receive
+import io.ktor.server.response.*
+import io.ktor.server.routing.*
+import org.example.pc_store.models.dto.ProductRequest
+import org.example.pc_store.services.ProductService
 
-fun Application.productRoutes() {
+fun Application.productRoutes(productService: ProductService) {
     routing {
+        get("/categories/{id}/products") {
+            val id = call.parameters["id"] ?: return@get call.respond(HttpStatusCode.BadRequest)
+            call.respond(productService.getProductsByCategoryId(id.toInt()))
+        }
         route("/products") {
             /**
              * Get all products
              */
-            get {  }
+            get {
+                call.respond(productService.getAllProducts())
+            }
             /**
              * Get a product by id
              */
-            get("/{id}") {}
-            /**
-             * Get products categories
-             */
-            get("/categories") {}
+            get("/{id}") {
+                val id = call.parameters["id"] ?: return@get call.respond(HttpStatusCode.BadRequest)
+                val product = productService.getProductById(id.toInt()) ?: return@get call.respond(HttpStatusCode.NotFound)
+                call.respond(product)
+            }
             // Admin endpoints
             /**
              *  Add a new product
              */
-            post {}
+            post {
+                val product = call.receive<ProductRequest>()
+                productService.createProduct(product)
+                call.respond(HttpStatusCode.Created)
+            }
             /**
              * Edit product
              */
-            patch("/{id}") {}
+            put("/{id}") {
+                val id = call.parameters["id"] ?: return@put call.respond(HttpStatusCode.BadRequest)
+                val product = call.receive<ProductRequest>()
+                // Repository function not implemented yet
+                productService.updateProduct(id.toInt(), product)
+                call.respond(HttpStatusCode.OK)
+            }
+
+            /**
+             * Delete product
+             */
+            delete("/{id}") {
+                val id = call.parameters["id"] ?: return@delete call.respond(HttpStatusCode.BadRequest)
+                productService.deleteProduct(id.toInt())
+                call.respond(HttpStatusCode.OK)
+            }
+
+            // TODO: Reviews
             /**
              * Add a review to a product
              */
@@ -44,8 +71,7 @@ fun Application.productRoutes() {
              * Delete a review on a product
              * Admin only
              */
-            delete("/{id}/reviews/{reviewId}") {  }
-
+            delete("/{id}/reviews/{reviewId}") { }
         }
     }
 }
