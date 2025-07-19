@@ -15,6 +15,6 @@ interface ProductRepository {
 
     fun updateProduct(id: Int, productRequest: ProductRequest)
 
-    fun deleteProduct(id: Int)
+    fun deleteProduct(id: Int): Int
 
 }

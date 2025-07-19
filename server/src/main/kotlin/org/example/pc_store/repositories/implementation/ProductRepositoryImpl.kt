@@ -12,8 +12,8 @@ import org.jetbrains.exposed.sql.insert
 import org.jetbrains.exposed.sql.selectAll
 
 class ProductRepositoryImpl : ProductRepository {
-    override fun getAllProducts(): List<ProductResponse> {
-        return ProductTable.join(
+    override fun getAllProducts(): List<ProductResponse> =
+        ProductTable.join(
             ProductItemTable,
             JoinType.INNER,
             onColumn = ProductTable.id,
@@ -29,10 +29,10 @@ class ProductRepositoryImpl : ProductRepository {
                     price = it[ProductItemTable.price]
                 )
             }
-    }
 
-    override fun getProductsByCategoryId(categoryId: Int): List<ProductResponse> {
-        return ProductTable.join(
+
+    override fun getProductsByCategoryId(categoryId: Int): List<ProductResponse> =
+        ProductTable.join(
             ProductItemTable,
             JoinType.INNER,
             onColumn = ProductTable.id,
@@ -49,10 +49,10 @@ class ProductRepositoryImpl : ProductRepository {
                     price = it[ProductItemTable.price]
                 )
             }
-    }
 
-    override fun getProductById(id: Int): ProductResponse? {
-        return ProductTable.join(
+
+    override fun getProductById(id: Int): ProductResponse? =
+        ProductTable.join(
             ProductItemTable,
             JoinType.INNER,
             onColumn = ProductTable.id,
@@ -69,7 +69,6 @@ class ProductRepositoryImpl : ProductRepository {
                     price = it[ProductItemTable.price]
                 )
             }.firstOrNull()
-    }
 
     override fun createProduct(productRequest: ProductRequest) {
         val id = ProductTable.insert {
@@ -89,7 +88,5 @@ class ProductRepositoryImpl : ProductRepository {
     override fun updateProduct(id: Int, productRequest: ProductRequest) { /* TODO: Implement later */
     }
 
-    override fun deleteProduct(id: Int) {
-        ProductTable.deleteWhere { ProductTable.id eq id }
-    }
+    override fun deleteProduct(id: Int) = ProductTable.deleteWhere { ProductTable.id eq id }
 }
