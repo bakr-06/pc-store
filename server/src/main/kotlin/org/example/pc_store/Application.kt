@@ -7,8 +7,10 @@ import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import org.example.pc_store.models.db.*
 import org.example.pc_store.routes.categoryRoutes
+import org.example.pc_store.routes.orderRoutes
 import org.example.pc_store.routes.productRoutes
 import org.example.pc_store.services.CategoryService
+import org.example.pc_store.services.OrderService
 import org.example.pc_store.services.ProductService
 import org.jetbrains.exposed.sql.Database
 import org.jetbrains.exposed.sql.SchemaUtils
@@ -25,8 +27,18 @@ fun main() {
     )
     transaction {
         SchemaUtils.create(
-            UserTable, UserPaymentMethodTable, PaymentTypeTable, AddressTable, CountryTable, OrderTable, OrderLineTable, OrderStatusTable,
-            ShippingMethod, ProductConfigurationTable, ShoppingCartTable, UserReviewTable,
+            UserTable,
+            UserPaymentMethodTable,
+            PaymentTypeTable,
+            AddressTable,
+            CountryTable,
+            OrderTable,
+            OrderLineTable,
+            OrderStatusTable,
+            ShippingMethod,
+            ProductConfigurationTable,
+            ShoppingCartTable,
+            UserReviewTable,
         )
         addLogger(Slf4jSqlDebugLogger)
     }
@@ -43,6 +55,9 @@ fun Application.module() {
 
     val categoryService by inject<CategoryService>()
     categoryRoutes(categoryService)
+
+    val orderService by inject<OrderService>()
+    orderRoutes(orderService)
 
     routing {
         get("/") {

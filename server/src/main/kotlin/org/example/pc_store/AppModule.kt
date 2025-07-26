@@ -1,10 +1,13 @@
 package org.example.pc_store
 
 import org.example.pc_store.repositories.CategoryRepository
+import org.example.pc_store.repositories.OrderRepository
 import org.example.pc_store.repositories.ProductRepository
 import org.example.pc_store.repositories.implementation.CategoryRepositoryImpl
+import org.example.pc_store.repositories.implementation.OrderRepositoryImpl
 import org.example.pc_store.repositories.implementation.ProductRepositoryImpl
 import org.example.pc_store.services.CategoryService
+import org.example.pc_store.services.OrderService
 import org.example.pc_store.services.ProductService
 import org.koin.core.module.dsl.bind
 import org.koin.core.module.dsl.singleOf
@@ -15,4 +18,6 @@ val appModule = module {
     singleOf(::ProductService)
     singleOf(::CategoryRepositoryImpl) { bind<CategoryRepository>() }
     singleOf(::CategoryService)
+    singleOf(::OrderRepositoryImpl) { bind<OrderRepository>() }
+    singleOf(::OrderService)
 }
