@@ -53,45 +53,45 @@ class OrderRepositoryImpl : OrderRepository {
         )
 
     fun Query.toOrderResponse(): List<OrderResponse> {
-        return this.map {
-            val user = UserResponse(it[UserTable.id].value, it[UserTable.name], it[UserTable.email])
+        return this.map { resultRow ->
+            val user = UserResponse(resultRow[UserTable.id].value, resultRow[UserTable.name], resultRow[UserTable.email])
             OrderResponse(
                 user = user,
-                orderDate = LocalDate.parse(it[OrderTable.orderDate].toString()),
+                orderDate = LocalDate.parse(resultRow[OrderTable.orderDate].toString()),
                 paymentMethod = UserPaymentMethodDto(
-                    id = it[UserPaymentMethodTable.id].value,
+                    id = resultRow[UserPaymentMethodTable.id].value,
                     user = user,
                     paymentType = PaymentTypeDto(
-                        id = it[PaymentTypeTable.id].value,
-                        value = it[PaymentTypeTable.value]
+                        id = resultRow[PaymentTypeTable.id].value,
+                        value = resultRow[PaymentTypeTable.value]
                     ),
-                    provider = it[UserPaymentMethodTable.provider],
-                    accountNumber = it[UserPaymentMethodTable.accountNumber],
-                    expiryDate = LocalDate.parse(it[UserPaymentMethodTable.expiryDate].toString()),
-                    isDefault = it[UserPaymentMethodTable.isDefault],
+                    provider = resultRow[UserPaymentMethodTable.provider],
+                    accountNumber = resultRow[UserPaymentMethodTable.accountNumber],
+                    expiryDate = LocalDate.parse(resultRow[UserPaymentMethodTable.expiryDate].toString()),
+                    isDefault = resultRow[UserPaymentMethodTable.isDefault],
                 ),
                 shippingAddress = AddressResponse(
-                    id = it[AddressTable.id].value,
-                    streetNumber = it[AddressTable.streetNumber],
-                    addressLine1 = it[AddressTable.addressLine1],
-                    addressLine2 = it[AddressTable.addressLine2],
-                    city = it[AddressTable.city],
-                    region = it[AddressTable.region],
-                    postalCode = it[AddressTable.postalCode],
+                    id = resultRow[AddressTable.id].value,
+                    streetNumber = resultRow[AddressTable.streetNumber],
+                    addressLine1 = resultRow[AddressTable.addressLine1],
+                    addressLine2 = resultRow[AddressTable.addressLine2],
+                    city = resultRow[AddressTable.city],
+                    region = resultRow[AddressTable.region],
+                    postalCode = resultRow[AddressTable.postalCode],
                     country = CountryDto(
-                        id = it[CountryTable.id].value,
-                        name = it[CountryTable.name]
+                        id = resultRow[CountryTable.id].value,
+                        name = resultRow[CountryTable.name]
                     )
                 ),
                 shippingMethod = ShippingMethodResponse(
-                    id = it[ShippingMethod.id].value,
-                    name = it[ShippingMethod.name],
-                    shippingPrice = it[ShippingMethod.shippingPrice],
+                    id = resultRow[ShippingMethod.id].value,
+                    name = resultRow[ShippingMethod.name],
+                    shippingPrice = resultRow[ShippingMethod.shippingPrice],
                 ),
-                orderTotal = it[OrderTable.orderTotal],
+                orderTotal = resultRow[OrderTable.orderTotal],
                 orderStatus = OrderStatusDto(
-                    id = it[OrderTable.id].value,
-                    status = it[OrderStatusTable.status]
+                    id = resultRow[OrderTable.id].value,
+                    status = resultRow[OrderStatusTable.status]
                 ),
             )
         }
