@@ -72,6 +72,7 @@ class OrderRepositoryImpl : OrderRepository {
                 ),
                 shippingAddress = AddressResponse(
                     id = resultRow[AddressTable.id].value,
+                    unitNumber = resultRow[AddressTable.unitNumber],
                     streetNumber = resultRow[AddressTable.streetNumber],
                     addressLine1 = resultRow[AddressTable.addressLine1],
                     addressLine2 = resultRow[AddressTable.addressLine2],

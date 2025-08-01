@@ -9,6 +9,7 @@ data class AddressResponse(
     val region: String,
     val postalCode: String,
     val country: CountryDto,
+    val unitNumber: Short,
 )
 
 data class CountryDto(
