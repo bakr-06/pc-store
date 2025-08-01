@@ -1,7 +1,6 @@
 package org.example.pc_store.models.dto
 
 import kotlinx.datetime.LocalDate
-import java.util.Date
 
 data class UserResponse(
     val id: Int,
@@ -13,7 +12,7 @@ data class UserPaymentMethodDto(
     val id: Int,
     val user: UserResponse,
     val paymentType: PaymentTypeDto,
-    val provider: String,
+    val provider: String?,
     val accountNumber: String,
     val expiryDate: LocalDate,
     val isDefault: Boolean = false,

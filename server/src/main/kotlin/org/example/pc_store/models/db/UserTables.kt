@@ -13,7 +13,7 @@ object UserTable: IntIdTable("site_user") {
 object UserPaymentMethodTable: IntIdTable("user_payment_method") {
     val userId = reference("user_id", UserTable.id)
     val paymentTypeId = reference("payment_type_id", PaymentTypeTable.id)
-    val provider = varchar("provider", 255)
+    val provider = varchar("provider", 255).nullable()
     val accountNumber = varchar("account_number", 255)
     val expiryDate = date("expiry_date")
     val isDefault = bool("is_default").default(false)
