@@ -5,6 +5,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class OrderResponse(
+    val id: Int,
     val user: UserResponse,
     val orderDate: LocalDate,
     val paymentMethod: UserPaymentMethodDto,

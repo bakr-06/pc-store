@@ -46,7 +46,7 @@ fun Application.productRoutes(productService: ProductService) {
             put("/{id}") {
                 val id = call.parameters["id"] ?: return@put call.respond(HttpStatusCode.BadRequest)
                 val product = call.receive<ProductRequest>()
-                // Repository function not implemented yet
+                // TODO: Repository function not implemented yet
                 productService.updateProduct(id.toInt(), product)
                 call.respond(HttpStatusCode.OK)
             }

@@ -56,6 +56,7 @@ class OrderRepositoryImpl : OrderRepository {
         return this.map { resultRow ->
             val user = UserResponse(resultRow[UserTable.id].value, resultRow[UserTable.name], resultRow[UserTable.email])
             OrderResponse(
+                id = resultRow[OrderTable.id].value,
                 user = user,
                 orderDate = LocalDate.parse(resultRow[OrderTable.orderDate].toString()),
                 paymentMethod = UserPaymentMethodDto(
