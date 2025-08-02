@@ -30,7 +30,8 @@ fun Application.orderRoutes(service: OrderService) = routing {
          */
         get("/{id}") {
             val id = call.parameters["id"] ?: return@get call.respond(HttpStatusCode.BadRequest)
-            call.respond(HttpStatusCode.OK, service.getOrdersByUserId(id.toInt()))
+            val order = service.getOrder(id.toInt()) ?: return@get call.respond(HttpStatusCode.NotFound)
+            call.respond(HttpStatusCode.OK, order)
         }
         /**
          * Change order status
