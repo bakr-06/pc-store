@@ -48,7 +48,7 @@ class OrderRepositoryImpl : OrderRepository {
         .join(
             otherTable = OrderStatusTable,
             joinType = JoinType.LEFT,
-            onColumn = OrderTable.orderStatus,
+            onColumn = OrderTable.id,
             otherColumn = OrderTable.id
         )
 
@@ -91,7 +91,7 @@ class OrderRepositoryImpl : OrderRepository {
                 ),
                 orderTotal = resultRow[OrderTable.orderTotal],
                 orderStatus = OrderStatusDto(
-                    id = resultRow[OrderTable.id].value,
+                    id = resultRow[OrderStatusTable.id].value,
                     status = resultRow[OrderStatusTable.status]
                 ),
             )
