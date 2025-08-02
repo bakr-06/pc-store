@@ -1,7 +1,9 @@
 package org.example.pc_store.models.dto
 
 import kotlinx.datetime.LocalDate
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class OrderResponse(
     val user: UserResponse,
     val orderDate: LocalDate,
@@ -12,6 +14,7 @@ data class OrderResponse(
     val orderStatus: OrderStatusDto
 )
 
+@Serializable
 data class OrderRequest(
     val userId: Int,
     val orderDate: LocalDate,
@@ -22,12 +25,14 @@ data class OrderRequest(
     val orderStatusId: Int
 )
 
+@Serializable
 data class ShippingMethodResponse(
     val id: Int,
     val name: String,
     val shippingPrice: Float,
 )
 
+@Serializable
 data class OrderStatusDto(
     val id: Int,
     val status: String

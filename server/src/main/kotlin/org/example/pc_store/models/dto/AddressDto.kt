@@ -1,5 +1,8 @@
 package org.example.pc_store.models.dto
 
+import kotlinx.serialization.Serializable
+
+@Serializable
 data class AddressResponse(
     val id: Int,
     val streetNumber: Short,
@@ -12,6 +15,7 @@ data class AddressResponse(
     val unitNumber: Short,
 )
 
+@Serializable
 data class CountryDto(
     val id: Int,
     val name: String,
