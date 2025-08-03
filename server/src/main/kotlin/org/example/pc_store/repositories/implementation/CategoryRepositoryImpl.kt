@@ -27,7 +27,7 @@ class CategoryRepositoryImpl : CategoryRepository {
     override fun getSubcategories(categoryId: Int): List<CategoryDto> =
         ProductCategoryTable
             .selectAll()
-            .where { parentCategoryId eq null }
+            .where { parentCategoryId eq categoryId }
             .map {
                 CategoryDto(
                     id = it[ProductCategoryTable.id].value,
