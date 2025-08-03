@@ -38,10 +38,14 @@ fun Application.orderRoutes(service: OrderService) = routing {
          */
         patch("/{id}/status") {
             val id = call.parameters["id"] ?: return@patch call.respond(HttpStatusCode.BadRequest)
-            val newStatus = call.receive<Int>()
+            val newStatus = call.receive<String>().toInt()
             service.updateStatus(id.toInt(), newStatus)
-
-
+            call.respond(HttpStatusCode.OK, newStatus)
+        }
+        delete("/{id}") {
+            val id = call.parameters["id"] ?: return@delete call.respond(HttpStatusCode.BadRequest)
+            service.deleteOrder(id.toInt())
+            return@delete call.respond(HttpStatusCode.OK)
         }
     }
 }
