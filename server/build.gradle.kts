@@ -14,6 +14,10 @@ application {
     applicationDefaultJvmArgs = listOf("-Dio.ktor.development=$isDevelopment")
 }
 
+ktor {
+    development = true
+}
+
 dependencies {
     implementation(projects.shared)
     implementation(libs.logback)
@@ -25,6 +29,7 @@ dependencies {
     implementation(libs.ktor.server.content.negotation)
     implementation(libs.ktor.serialization.kotlinx.json)
     implementation(libs.ktor.server.auth)
+    implementation(libs.ktor.server.auth.jwt)
     implementation(libs.ktor.server.status.pages)
     implementation(libs.postgresql)
     implementation(libs.exposed.core)
