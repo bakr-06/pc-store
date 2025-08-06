@@ -2,8 +2,7 @@ package org.example.pc_store
 
 import io.ktor.server.application.*
 import io.ktor.server.auth.*
-import io.ktor.server.engine.*
-import io.ktor.server.netty.*
+import io.ktor.server.netty.EngineMain
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import org.example.pc_store.models.db.*
@@ -20,7 +19,30 @@ import org.jetbrains.exposed.sql.addLogger
 import org.jetbrains.exposed.sql.transactions.transaction
 import org.koin.ktor.ext.inject
 
-fun main() {
+fun main(args: Array<String>) = EngineMain.main(args)
+
+fun Application.module() {
+    configureKoin()
+    configureSerialization()
+    configureDatabase()
+
+    val productService by inject<ProductService>()
+    productRoutes(productService)
+
+    val categoryService by inject<CategoryService>()
+    categoryRoutes(categoryService)
+
+    val orderService by inject<OrderService>()
+    orderRoutes(orderService)
+
+    routing {
+        get("/") {
+            call.respondText("Ktor: ${Greeting().greet()}\nHello ${call.principal<UserIdPrincipal>()?.name}")
+        }
+    }
+}
+
+fun configureDatabase() {
     Database.connect(
         "jdbc:postgresql://localhost:5432/postgres",
         user = "bakr",
@@ -42,27 +64,5 @@ fun main() {
             UserReviewTable,
         )
         addLogger(Slf4jSqlDebugLogger)
-    }
-    embeddedServer(Netty, port = SERVER_PORT, watchPaths = listOf("classes"), host = "0.0.0.0", module = Application::module)
-        .start(wait = true)
-}
-
-fun Application.module() {
-    configureKoin()
-    configureSerialization()
-
-    val productService by inject<ProductService>()
-    productRoutes(productService)
-
-    val categoryService by inject<CategoryService>()
-    categoryRoutes(categoryService)
-
-    val orderService by inject<OrderService>()
-    orderRoutes(orderService)
-
-    routing {
-        get("/") {
-            call.respondText("Ktor: ${Greeting().greet()}")
-        }
     }
 }

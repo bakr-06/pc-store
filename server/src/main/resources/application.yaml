@@ -1,0 +1,16 @@
+ktor:
+  application:
+    modules:
+      - org.example.pc_store.ApplicationKt.module
+  deployment:
+    port: 8080
+    watch:
+      - classes
+      - resources
+  development: true
+
+jwt:
+  secret: "secret"
+  issuer: "http://0.0.0.0:8080"
+  audience: "http://0.0.0.0:8080/login"
+  realm: "Access to /login"

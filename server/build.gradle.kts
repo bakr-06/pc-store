@@ -39,4 +39,5 @@ dependencies {
     implementation(libs.ktor.server.host.common)
     implementation(libs.koin.ktor)
     implementation(libs.koin.logger)
+    implementation(libs.commons.codec)
 }
