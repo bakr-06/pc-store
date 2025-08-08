@@ -6,9 +6,11 @@ import io.ktor.server.netty.EngineMain
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import org.example.pc_store.models.db.*
+import org.example.pc_store.repositories.UserRepository
 import org.example.pc_store.routes.categoryRoutes
 import org.example.pc_store.routes.orderRoutes
 import org.example.pc_store.routes.productRoutes
+import org.example.pc_store.routes.userRoutes
 import org.example.pc_store.services.CategoryService
 import org.example.pc_store.services.OrderService
 import org.example.pc_store.services.ProductService
@@ -24,6 +26,7 @@ fun main(args: Array<String>) = EngineMain.main(args)
 fun Application.module() {
     configureKoin()
     configureSerialization()
+    configureAuth()
     configureDatabase()
 
     val productService by inject<ProductService>()
@@ -35,9 +38,14 @@ fun Application.module() {
     val orderService by inject<OrderService>()
     orderRoutes(orderService)
 
+    val userRepository by inject<UserRepository>()
+    userRoutes(userRepository)
+
     routing {
-        get("/") {
-            call.respondText("Ktor: ${Greeting().greet()}\nHello ${call.principal<UserIdPrincipal>()?.name}")
+        authenticate {
+            get("/") {
+                call.respondText("Ktor: ${Greeting().greet()} ")
+            }
         }
     }
 }

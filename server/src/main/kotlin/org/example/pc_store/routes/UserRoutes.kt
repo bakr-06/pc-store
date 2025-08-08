@@ -1,17 +1,45 @@
 package org.example.pc_store.routes
 
-import io.ktor.server.application.Application
-import io.ktor.server.routing.delete
-import io.ktor.server.routing.get
-import io.ktor.server.routing.patch
-import io.ktor.server.routing.post
-import io.ktor.server.routing.route
-import io.ktor.server.routing.routing
+import com.auth0.jwt.JWT
+import com.auth0.jwt.algorithms.Algorithm
+import io.ktor.http.*
+import io.ktor.server.application.*
+import io.ktor.server.request.*
+import io.ktor.server.response.*
+import io.ktor.server.routing.*
+import io.ktor.util.date.*
+import org.example.pc_store.models.dto.UserLoginRequest
+import org.example.pc_store.models.dto.UserSignupRequest
+import org.example.pc_store.repositories.UserRepository
+import java.util.*
 
-fun Application.userRoutes() {
+fun Application.userRoutes(
+    repository: UserRepository,
+) {
     routing {
-        post("/login") {}
-        post("/register") {}
+        post("/signin") {
+            val request = call.receive<UserLoginRequest>()
+            val user = repository.getUserByUsername(request.username) ?: run {
+                call.respond(HttpStatusCode.NotFound)
+                return@post
+            }
+
+            if (user.password != request.password) {
+                call.respond(HttpStatusCode.Unauthorized, "Passwords do not match")
+            }
+            val token = JWT.create()
+                .withAudience(environment.config.property("jwt.audience").getString())
+                .withIssuer(environment.config.property("jwt.issuer").getString())
+                .withClaim("userId", user.id)
+                .withExpiresAt(Date(getTimeMillis() + 365 * 24 * 60 * 60 * 1000))
+                .sign(Algorithm.HMAC256(environment.config.property("jwt.secret").getString()))
+            call.respond(HttpStatusCode.OK, token)
+        }
+        post("/signup") {
+            val request = call.receive<UserSignupRequest>()
+            repository.createUser(request)
+            call.respond(HttpStatusCode.Created)
+        }
         route("/user/me") {
             /**
              * Get user information
@@ -32,15 +60,15 @@ fun Application.userRoutes() {
             /**
              * Get user's addresses
              */
-            get("/addresses") {  }
+            get("/addresses") { }
             /**
              * Add a new address
              */
-            post("/addresses") {  }
+            post("/addresses") { }
             /**
              * delete an address
              */
-            delete("/addresses/{id}") {  }
+            delete("/addresses/{id}") { }
             /**
              * Get order history
              */
