@@ -54,7 +54,14 @@ class OrderRepositoryImpl : OrderRepository {
 
     fun Query.toOrderResponse(): List<OrderResponse> {
         return this.map { resultRow ->
-            val user = UserResponse(resultRow[UserTable.id].value, resultRow[UserTable.name], resultRow[UserTable.email])
+            val user = UserResponse(
+                id = resultRow[UserTable.id].value,
+                username = resultRow[UserTable.username],
+                email = resultRow[UserTable.email],
+                phoneNumber = resultRow[UserTable.phoneNumber],
+                password = resultRow[UserTable.password],
+                salt = resultRow[UserTable.salt]
+            )
             OrderResponse(
                 id = resultRow[OrderTable.id].value,
                 user = user,

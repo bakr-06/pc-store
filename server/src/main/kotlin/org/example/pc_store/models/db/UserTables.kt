@@ -3,14 +3,15 @@ package org.example.pc_store.models.db
 import org.jetbrains.exposed.dao.id.IntIdTable
 import org.jetbrains.exposed.sql.kotlin.datetime.date
 
-object UserTable: IntIdTable("site_user") {
-    val name = varchar("name", 255)
-    val email = varchar("email", 255)
+object UserTable : IntIdTable("site_user") {
+    val username = varchar("username", 255).uniqueIndex()
+    val email = varchar("email", 255).uniqueIndex()
     val phoneNumber = varchar("phone_number", 255)
     val password = varchar("password", 255)
+    val salt = varchar("salt", 32)
 }
 
-object UserPaymentMethodTable: IntIdTable("user_payment_method") {
+object UserPaymentMethodTable : IntIdTable("user_payment_method") {
     val userId = reference("user_id", UserTable.id)
     val paymentTypeId = reference("payment_type_id", PaymentTypeTable.id)
     val provider = varchar("provider", 255).nullable()
@@ -19,6 +20,6 @@ object UserPaymentMethodTable: IntIdTable("user_payment_method") {
     val isDefault = bool("is_default").default(false)
 }
 
-object PaymentTypeTable: IntIdTable("payment_type") {
+object PaymentTypeTable : IntIdTable("payment_type") {
     val value = varchar("value", 255)
 }

@@ -6,9 +6,27 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class UserResponse(
     val id: Int,
-    val name: String,
+    val username: String,
     val email: String,
+    val phoneNumber: String,
+    val password: String,
+    val salt: String,
 )
+
+@Serializable
+data class UserLoginRequest(val username: String, val password: String)
+
+@Serializable
+data class UserSignupRequest(
+    val username: String,
+    val email: String,
+    val phoneNumber: String,
+    val password: String,
+    val salt: String = ""
+)
+
+@Serializable
+data class LoginResponse(val token: String)
 
 @Serializable
 data class UserPaymentMethodDto(
