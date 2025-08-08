@@ -9,6 +9,7 @@ import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import io.ktor.util.date.*
 import org.example.pc_store.models.dto.UserLoginRequest
+import org.example.pc_store.models.dto.UserResponse
 import org.example.pc_store.models.dto.UserSignupRequest
 import org.example.pc_store.repositories.UserRepository
 import java.util.*
@@ -17,9 +18,18 @@ fun Application.userRoutes(
     repository: UserRepository,
 ) {
     routing {
-        post("/signin") {
+
+        post("/signup") {
+            val request = call.receive<UserSignupRequest>()
+            // TODO: Replace with userService signup() call that handles error
+            repository.createUser(request)
+            call.respond(HttpStatusCode.Created)
+        }
+
+        post("/login") {
             val request = call.receive<UserLoginRequest>()
-            val user = repository.getUserByUsername(request.username) ?: run {
+            // TODO: user variable should call a getUserByUsername method from service that
+            val user: UserResponse = repository.getUserByUsername(request.username) ?: run {
                 call.respond(HttpStatusCode.NotFound)
                 return@post
             }
@@ -27,6 +37,7 @@ fun Application.userRoutes(
             if (user.password != request.password) {
                 call.respond(HttpStatusCode.Unauthorized, "Passwords do not match")
             }
+
             val token = JWT.create()
                 .withAudience(environment.config.property("jwt.audience").getString())
                 .withIssuer(environment.config.property("jwt.issuer").getString())
@@ -34,11 +45,6 @@ fun Application.userRoutes(
                 .withExpiresAt(Date(getTimeMillis() + 365 * 24 * 60 * 60 * 1000))
                 .sign(Algorithm.HMAC256(environment.config.property("jwt.secret").getString()))
             call.respond(HttpStatusCode.OK, token)
-        }
-        post("/signup") {
-            val request = call.receive<UserSignupRequest>()
-            repository.createUser(request)
-            call.respond(HttpStatusCode.Created)
         }
         route("/user/me") {
             /**
