@@ -11,6 +11,7 @@ import org.example.pc_store.repositories.implementation.UserRepositoryImpl
 import org.example.pc_store.services.CategoryService
 import org.example.pc_store.services.OrderService
 import org.example.pc_store.services.ProductService
+import org.example.pc_store.services.UserService
 import org.koin.core.module.dsl.bind
 import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.module
@@ -23,4 +24,5 @@ val appModule = module {
     singleOf(::OrderRepositoryImpl) { bind<OrderRepository>() }
     singleOf(::OrderService)
     singleOf(::UserRepositoryImpl) { bind<UserRepository>() }
+    singleOf(::UserService)
 }
