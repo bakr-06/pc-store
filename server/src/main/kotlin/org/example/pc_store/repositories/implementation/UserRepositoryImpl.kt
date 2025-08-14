@@ -7,12 +7,11 @@ import org.example.pc_store.models.dto.UserSignupRequest
 import org.example.pc_store.repositories.UserRepository
 import org.jetbrains.exposed.sql.insert
 import org.jetbrains.exposed.sql.selectAll
-import org.jetbrains.exposed.sql.transactions.transaction
 
 class UserRepositoryImpl : UserRepository {
     override fun getAllUsers(): List<UserResponse> = TODO("Not yet implemented")
 
-    override fun getUserById(id: Int): UserResponse? = transaction {
+    override fun getUserById(id: Int): UserResponse =
         UserTable
             .selectAll()
             .where { UserTable.id eq id }
@@ -26,44 +25,42 @@ class UserRepositoryImpl : UserRepository {
                     salt = it[UserTable.salt],
                 )
             }
-            .firstOrNull()
-    }
+            .first()
 
-    override fun getUserByUsername(username: String): UserResponse? = transaction {
-        UserTable
-            .selectAll()
-            .where { UserTable.username eq username }
-            .map {
-                UserResponse(
-                    id = it[UserTable.id].value,
-                    username = it[UserTable.username],
-                    email = it[UserTable.email],
-                    phoneNumber = it[UserTable.phoneNumber],
-                    password = it[UserTable.password],
-                    salt = it[UserTable.salt],
-                )
-            }
-            .firstOrNull()
-    }
 
-    override fun getUserByEmail(email: String): UserResponse? = transaction {
-        UserTable
-            .selectAll()
-            .where { UserTable.email eq email }
-            .map {
-                UserResponse(
-                    id = it[UserTable.id].value,
-                    username = it[UserTable.username],
-                    email = it[UserTable.email],
-                    phoneNumber = it[UserTable.phoneNumber],
-                    password = it[UserTable.password],
-                    salt = it[UserTable.salt],
-                )
-            }
-            .firstOrNull()
-    }
+    override fun getUserByUsername(username: String): UserResponse = UserTable
+        .selectAll()
+        .where { UserTable.username eq username }
+        .map {
+            UserResponse(
+                id = it[UserTable.id].value,
+                username = it[UserTable.username],
+                email = it[UserTable.email],
+                phoneNumber = it[UserTable.phoneNumber],
+                password = it[UserTable.password],
+                salt = it[UserTable.salt],
+            )
+        }
+        .first()
 
-    override fun createUser(userRequest: UserSignupRequest): Unit = transaction {
+
+    override fun getUserByEmail(email: String): UserResponse = UserTable
+        .selectAll()
+        .where { UserTable.email eq email }
+        .map {
+            UserResponse(
+                id = it[UserTable.id].value,
+                username = it[UserTable.username],
+                email = it[UserTable.email],
+                phoneNumber = it[UserTable.phoneNumber],
+                password = it[UserTable.password],
+                salt = it[UserTable.salt],
+            )
+        }
+        .first()
+
+
+    override fun createUser(userRequest: UserSignupRequest) {
         UserTable.insert {
             it[username] = userRequest.username
             it[email] = userRequest.email
