@@ -91,7 +91,7 @@ class ProductRepositoryImpl : ProductRepository {
 
     override fun updateProduct(id: Int, productRequest: ProductRequest) { /* TODO: Implement later */ }
 
-    override fun deleteProduct(id: Int) = ProductTable.deleteWhere { ProductTable.id eq id }
+    override fun deleteProduct(id: Int): Int = ProductTable.deleteWhere { ProductTable.id eq id }
 
     override fun getProductReviews(id: Int): List<ReviewDto> =
         UserReviewTable

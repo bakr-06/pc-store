@@ -23,7 +23,7 @@ class ProductService(private val repository: ProductRepository) {
     fun updateProduct(productId: Int, productRequest: ProductRequest) =
         transaction { repository.updateProduct(productId, productRequest) }
 
-    fun deleteProduct(id: Int) = transaction { repository.deleteProduct(id) }
+    fun deleteProduct(id: Int): Int = transaction { repository.deleteProduct(id) }
 
     fun getProductReviews(productId: Int): List<ReviewDto> =
         transaction { repository.getProductReviews(productId) }

@@ -2,6 +2,7 @@ package org.example.pc_store.routes
 
 import io.ktor.http.*
 import io.ktor.server.application.*
+import io.ktor.server.plugins.BadRequestException
 import io.ktor.server.request.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
@@ -12,8 +13,8 @@ import org.example.pc_store.services.ProductService
 fun Application.productRoutes(productService: ProductService) {
     routing {
         get("/categories/{id}/products") {
-            val id = call.parameters["id"] ?: return@get call.respond(HttpStatusCode.BadRequest)
-            call.respond(productService.getProductsByCategoryId(id.toInt()))
+            val id = call.parameters["id"]?.toIntOrNull() ?: return@get call.respond(HttpStatusCode.BadRequest)
+            call.respond(productService.getProductsByCategoryId(id))
         }
         route("/products") {
             /**
@@ -26,28 +27,39 @@ fun Application.productRoutes(productService: ProductService) {
              * Get a product by id
              */
             get("/{id}") {
-                val id = call.parameters["id"] ?: return@get call.respond(HttpStatusCode.BadRequest)
+                val id = call.parameters["id"]?.toIntOrNull() ?: return@get call.respond(HttpStatusCode.BadRequest)
                 val product =
-                    productService.getProductById(id.toInt()) ?: return@get call.respond(HttpStatusCode.NotFound)
-                call.respond(product)
+                    productService.getProductById(id) ?: return@get call.respond(HttpStatusCode.NotFound)
+                call.respond(HttpStatusCode.OK, product)
             }
             // Admin endpoints
             /**
              *  Add a new product
              */
             post {
-                val product = call.receive<ProductRequest>()
-                productService.createProduct(product)
+
+                try {
+                    val product = call.receive<ProductRequest>()
+                    productService.createProduct(product)
+                } catch (e: BadRequestException) {
+                    return@post call.respond(HttpStatusCode.BadRequest, "Missing required fields")
+                }
                 call.respond(HttpStatusCode.Created)
             }
             /**
              * Edit product
              */
             put("/{id}") {
-                val id = call.parameters["id"] ?: return@put call.respond(HttpStatusCode.BadRequest)
-                val product = call.receive<ProductRequest>()
-                // TODO: Repository function not implemented yet
-                productService.updateProduct(id.toInt(), product)
+
+                val id = call.parameters["id"]?.toIntOrNull() ?: return@put call.respond(HttpStatusCode.BadRequest)
+                try {
+                    val product = call.receive<ProductRequest>()
+                    // TODO: Repository function not implemented yet
+                    productService.updateProduct(id, product)
+                } catch (e: BadRequestException) {
+                    return@put call.respond(HttpStatusCode.BadRequest, "Missing required fields")
+                }
+
                 call.respond(HttpStatusCode.OK)
             }
 
@@ -55,8 +67,11 @@ fun Application.productRoutes(productService: ProductService) {
              * Delete product
              */
             delete("/{id}") {
-                val id = call.parameters["id"] ?: return@delete call.respond(HttpStatusCode.BadRequest)
-                productService.deleteProduct(id.toInt())
+                val id = call.parameters["id"]?.toIntOrNull() ?: return@delete call.respond(HttpStatusCode.BadRequest)
+
+                if (productService.deleteProduct(id) == 0) {
+                    return@delete call.respond(HttpStatusCode.NotFound, "Product not found")
+                }
                 call.respond(HttpStatusCode.OK)
             }
             /*
