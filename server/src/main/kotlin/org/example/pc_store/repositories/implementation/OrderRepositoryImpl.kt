@@ -141,15 +141,7 @@ class OrderRepositoryImpl : OrderRepository {
     }
 
     override fun updateOrder(orderRequest: OrderRequest) {
-        OrderTable.update {
-            it[userId] = orderRequest.userId
-            it[orderDate] = orderRequest.orderDate
-            it[paymentMethodId] = orderRequest.paymentMethodId
-            it[shippingAddressId] = orderRequest.shippingAddressId
-            it[shippingMethodId] = orderRequest.shippingMethodId
-            it[orderTotal] = orderRequest.orderTotal
-            it[orderStatus] = orderRequest.orderStatusId
-        }
+
     }
 
     override fun updateStatus(id: Int, statusId: Int) {
