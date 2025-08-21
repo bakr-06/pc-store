@@ -1,107 +1,92 @@
 package org.example.pc_store.routes
 
+import com.auth0.jwt.JWT
+import com.auth0.jwt.algorithms.Algorithm
 import io.ktor.http.*
 import io.ktor.server.application.*
-import io.ktor.server.auth.*
-import io.ktor.server.auth.jwt.*
 import io.ktor.server.request.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
-import org.example.pc_store.AuthError
-import org.example.pc_store.JwtConfig
-import org.example.pc_store.Result
+import io.ktor.util.date.*
 import org.example.pc_store.models.dto.UserLoginRequest
 import org.example.pc_store.models.dto.UserResponse
 import org.example.pc_store.models.dto.UserSignupRequest
-import org.example.pc_store.models.dto.validate
-import org.example.pc_store.services.UserService
+import org.example.pc_store.repositories.UserRepository
+import java.util.*
 
 fun Application.userRoutes(
-    service: UserService,
+    repository: UserRepository,
 ) {
     routing {
 
         post("/signup") {
-            val request = call.receive<UserSignupRequest>().apply {
-                try {
-                    validate(username, password)
-                } catch (e: IllegalArgumentException) {
-                    call.respond(HttpStatusCode.BadRequest, e.message!!)
-                    return@post
-                }
-            }
-
-            when (val result = service.signup(request)) {
-                is Result.Success -> call.respond(HttpStatusCode.Created)
-                is Result.Failure -> call.respond(HttpStatusCode.BadRequest, result.error)
-            }
+            val request = call.receive<UserSignupRequest>()
+            // TODO: Replace with userService signup() call that handles error
+            repository.createUser(request)
+            call.respond(HttpStatusCode.Created)
         }
 
         post("/login") {
             val request = call.receive<UserLoginRequest>()
-
-            val tokenConfig = JwtConfig(
-                secret = environment.config.property("jwt.secret").getString(),
-                issuer = environment.config.property("jwt.issuer").getString(),
-                audience = environment.config.property("jwt.audience").getString(),
-            )
-
-            when (val token = service.login(request, tokenConfig)) {
-                is Result.Success -> call.respond(HttpStatusCode.OK, token.data)
-                is Result.Failure -> call.respond(HttpStatusCode.BadRequest, token.error)
+            // TODO: user variable should call a getUserByUsername method from service that
+            val user: UserResponse = repository.getUserByUsername(request.username) ?: run {
+                call.respond(HttpStatusCode.NotFound)
+                return@post
             }
+
+            if (user.password != request.password) {
+                call.respond(HttpStatusCode.Unauthorized, "Passwords do not match")
+            }
+
+            val token = JWT.create()
+                .withAudience(environment.config.property("jwt.audience").getString())
+                .withIssuer(environment.config.property("jwt.issuer").getString())
+                .withClaim("userId", user.id)
+                .withExpiresAt(Date(getTimeMillis() + 365 * 24 * 60 * 60 * 1000))
+                .sign(Algorithm.HMAC256(environment.config.property("jwt.secret").getString()))
+            call.respond(HttpStatusCode.OK, token)
         }
-
-        authenticate {
-            route("/user/me") {
-                /**
-                 * Get user information
-                 */
-                get {
-                    val id: Int = call.principal<JWTPrincipal>()!!.payload.getClaim("userId").asString().toInt()
-                    val userResult: Result<UserResponse, AuthError> = service.getUserById(id)
-                    when (userResult) {
-                        is Result.Success -> call.respond(HttpStatusCode.OK, userResult.data)
-                        is Result.Failure -> call.respond(HttpStatusCode.BadRequest, userResult.error)
-                    }
-                }
-                /**
-                 * Change user information
-                 */
-                patch {}
-                /**
-                 * Get user payment methods
-                 */
-                get("/payment-methods") {}
-                /**
-                 * Add a new payment method
-                 */
-                post("/payment-methods/{id}") {}
-                /**
-                 * Get user's addresses
-                 */
-                get("/addresses") { }
-                /**
-                 * Add a new address
-                 */
-                post("/addresses") { }
-                /**
-                 * delete an address
-                 */
-                delete("/addresses/{id}") { }
-                /**
-                 * Get order history
-                 */
-                get("/orders") {}
-                /**
-                 * get order by id
-                 */
-                get("/orders/{id}") {}
-                /**
-                 * Cancel order by id
-                 */
-                patch("/orders/{id}/cancel") {}
-            }
+        route("/user/me") {
+            /**
+             * Get user information
+             */
+            get {}
+            /**
+             * Change user information
+             */
+            patch {}
+            /**
+             * Get user payment methods
+             */
+            get("/payment-methods") {}
+            /**
+             * Add a new payment method
+             */
+            post("/payment-methods/{id}") {}
+            /**
+             * Get user's addresses
+             */
+            get("/addresses") { }
+            /**
+             * Add a new address
+             */
+            post("/addresses") { }
+            /**
+             * delete an address
+             */
+            delete("/addresses/{id}") { }
+            /**
+             * Get order history
+             */
+            get("/orders") {}
+            /**
+             * get order by id
+             */
+            get("/orders/{id}") {}
+            /**
+             * Cancel order by id
+             */
+            patch("/orders/{id}/cancel") {}
         }
     }
 }

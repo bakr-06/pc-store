@@ -6,7 +6,7 @@ import org.jetbrains.exposed.sql.kotlin.datetime.date
 object UserTable : IntIdTable("site_user") {
     val username = varchar("username", 255).uniqueIndex()
     val email = varchar("email", 255).uniqueIndex()
-    val phoneNumber = varchar("phone_number", 255).uniqueIndex()
+    val phoneNumber = varchar("phone_number", 255)
     val password = varchar("password", 255)
     val salt = varchar("salt", 32)
 }

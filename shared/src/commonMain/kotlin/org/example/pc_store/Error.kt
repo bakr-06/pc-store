@@ -1,3 +1,3 @@
 package org.example.pc_store
 
-interface Error
+sealed interface Error
