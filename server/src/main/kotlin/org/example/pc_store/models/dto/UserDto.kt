@@ -44,3 +44,11 @@ data class PaymentTypeDto(
     val id: Int,
     val value: String
 )
+
+fun UserSignupRequest.validate() {
+    if((this.username.contains("^[a-zA-Z0-9_]") &&
+            this.password.length < 8 &&
+            this.email.contains("@"))) {
+        throw IllegalArgumentException("Invalid Signup Request")
+    }
+}

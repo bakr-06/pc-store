@@ -2,15 +2,15 @@ package org.example.pc_store
 
 import io.ktor.server.application.*
 import io.ktor.server.auth.*
-import io.ktor.server.netty.EngineMain
+import io.ktor.server.netty.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import org.example.pc_store.models.db.*
-import org.example.pc_store.repositories.UserRepository
 import org.example.pc_store.routes.categoryRoutes
 import org.example.pc_store.routes.orderRoutes
 import org.example.pc_store.routes.productRoutes
 import org.example.pc_store.routes.userRoutes
+import org.example.pc_store.services.AuthService
 import org.example.pc_store.services.CategoryService
 import org.example.pc_store.services.OrderService
 import org.example.pc_store.services.ProductService
@@ -39,8 +39,8 @@ fun Application.module() {
     val orderService by inject<OrderService>()
     orderRoutes(orderService)
 
-    val userRepository by inject<UserRepository>()
-    userRoutes(userRepository)
+    val authService by inject<AuthService>()
+    userRoutes(authService)
 
     routing {
         authenticate {

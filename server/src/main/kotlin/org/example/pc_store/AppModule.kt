@@ -8,6 +8,7 @@ import org.example.pc_store.repositories.implementation.CategoryRepositoryImpl
 import org.example.pc_store.repositories.implementation.OrderRepositoryImpl
 import org.example.pc_store.repositories.implementation.ProductRepositoryImpl
 import org.example.pc_store.repositories.implementation.UserRepositoryImpl
+import org.example.pc_store.services.AuthService
 import org.example.pc_store.services.CategoryService
 import org.example.pc_store.services.OrderService
 import org.example.pc_store.services.ProductService
@@ -23,4 +24,5 @@ val appModule = module {
     singleOf(::OrderRepositoryImpl) { bind<OrderRepository>() }
     singleOf(::OrderService)
     singleOf(::UserRepositoryImpl) { bind<UserRepository>() }
+    singleOf(::AuthService)
 }
