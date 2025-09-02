@@ -24,5 +24,13 @@ val appModule = module {
     singleOf(::OrderRepositoryImpl) { bind<OrderRepository>() }
     singleOf(::OrderService)
     singleOf(::UserRepositoryImpl) { bind<UserRepository>() }
+    single {
+        JwtConfig(
+            secret = getProperty("jwt.secret"),
+            issuer = getProperty("jwt.issuer"),
+            audience = getProperty("jwt.audience"),
+            expiryDays = 365
+        )
+    }
     singleOf(::AuthService)
 }

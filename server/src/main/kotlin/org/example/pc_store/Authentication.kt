@@ -25,7 +25,7 @@ fun Application.configureAuth() {
                     .build()
             )
             validate { credential ->
-                if (credential.payload.getClaim("userId").asString() != "") {
+                if (credential.payload.getClaim("userId").asInt() != null) {
                     JWTPrincipal(credential.payload)
                 } else null
             }

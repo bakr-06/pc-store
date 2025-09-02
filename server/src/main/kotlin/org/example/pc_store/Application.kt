@@ -21,7 +21,6 @@ import org.jetbrains.exposed.sql.addLogger
 import org.jetbrains.exposed.sql.transactions.transaction
 import org.koin.ktor.ext.inject
 
-// TODO: Added Result wrapper class to all methods
 fun main(args: Array<String>) = EngineMain.main(args)
 
 fun Application.module() {
