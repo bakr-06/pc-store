@@ -1,6 +1,7 @@
 package org.example.pc_store.models.db
 
 import org.jetbrains.exposed.dao.id.IntIdTable
+import org.jetbrains.exposed.sql.Table
 import org.jetbrains.exposed.sql.kotlin.datetime.date
 
 object UserTable : IntIdTable("site_user") {
@@ -17,6 +18,12 @@ object UserPaymentMethodTable : IntIdTable("user_payment_method") {
     val provider = varchar("provider", 255).nullable()
     val accountNumber = varchar("account_number", 255)
     val expiryDate = date("expiry_date")
+    val isDefault = bool("is_default").default(false)
+}
+
+object UserAddressTable : Table("user_address") {
+    val userId = reference("user_id", UserTable.id)
+    val addressId = reference("address_id", AddressTable.id)
     val isDefault = bool("is_default").default(false)
 }
 

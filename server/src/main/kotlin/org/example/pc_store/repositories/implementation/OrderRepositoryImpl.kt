@@ -52,7 +52,7 @@ class OrderRepositoryImpl : OrderRepository {
             otherColumn = OrderTable.id
         )
 
-    fun Query.toOrderResponse(): List<OrderResponse> {
+    fun Query.toOrderResponse(): List<OrderResponse>{
         return this.map { resultRow ->
             val user = UserResponse(
                 id = resultRow[UserTable.id].value,
@@ -117,7 +117,6 @@ class OrderRepositoryImpl : OrderRepository {
             .selectAll()
             .where { UserTable.id eq id }
             .toOrderResponse()
-
     }
 
     override fun getOrderById(orderId: Int): OrderResponse? {

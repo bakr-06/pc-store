@@ -64,6 +64,7 @@ fun configureDatabase() {
             UserPaymentMethodTable,
             PaymentTypeTable,
             AddressTable,
+            UserAddressTable,
             CountryTable,
             OrderTable,
             OrderLineTable,

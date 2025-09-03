@@ -49,6 +49,14 @@ data class UserPaymentMethodResponse(
 )
 
 @Serializable
+data class UserAddressDto(
+    val id: Int,
+    val userId: Int,
+    val address: AddressResponse,
+    val isDefault: Boolean = false,
+)
+
+@Serializable
 data class UserPaymentMethodRequest(
     val paymentTypeId: Int,
     val provider: String?,
