@@ -25,14 +25,32 @@ data class UserSignupRequest(
     val salt: String = ""
 )
 
+fun UserSignupRequest.validate() {
+    if ((this.username.contains("^[a-zA-Z0-9_]") &&
+                this.password.length < 8 &&
+                this.email.contains("@"))
+    ) {
+        throw IllegalArgumentException("Invalid Signup Request")
+    }
+}
+
 @Serializable
 data class LoginResponse(val token: String)
 
 @Serializable
-data class UserPaymentMethodDto(
+data class UserPaymentMethodResponse(
     val id: Int,
-    val user: UserResponse,
+    val userId: Int,
     val paymentType: PaymentTypeDto,
+    val provider: String?,
+    val accountNumber: String,
+    val expiryDate: LocalDate,
+    val isDefault: Boolean = false,
+)
+
+@Serializable
+data class UserPaymentMethodRequest(
+    val paymentTypeId: Int,
     val provider: String?,
     val accountNumber: String,
     val expiryDate: LocalDate,
@@ -44,11 +62,3 @@ data class PaymentTypeDto(
     val id: Int,
     val value: String
 )
-
-fun UserSignupRequest.validate() {
-    if((this.username.contains("^[a-zA-Z0-9_]") &&
-            this.password.length < 8 &&
-            this.email.contains("@"))) {
-        throw IllegalArgumentException("Invalid Signup Request")
-    }
-}

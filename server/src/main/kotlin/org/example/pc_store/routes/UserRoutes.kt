@@ -9,12 +9,15 @@ import io.ktor.server.request.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import org.example.pc_store.models.dto.UserLoginRequest
+import org.example.pc_store.models.dto.UserPaymentMethodRequest
 import org.example.pc_store.models.dto.UserSignupRequest
 import org.example.pc_store.models.dto.validate
 import org.example.pc_store.services.AuthService
+import org.example.pc_store.services.UserService
 
 fun Application.userRoutes(
     authService: AuthService,
+    userService: UserService,
 ) {
     routing {
         post("/signup") {
@@ -52,18 +55,49 @@ fun Application.userRoutes(
 //             * Change user information
 //             */
 //            patch {}
-//            /**
-//             * Get user payment methods
-//             */
-//            get("/payment-methods") {}
-//            /**
-//             * Add a new payment method
-//             */
-//            post("/payment-methods/{id}") {}
-//            /**
-//             * Get user's addresses
-//             */
-//            get("/addresses") { }
+            /**
+             * Get user payment methods
+             */
+            authenticate {
+                get("/payment-methods") {
+                    val principal = call.principal<JWTPrincipal>()!!
+                    val userId = principal.payload.getClaim("userId").asInt()
+                    call.respond(HttpStatusCode.OK, userService.getUserPaymentMethods(userId))
+                }
+            }
+            /**
+             * Add a new payment method
+             */
+            authenticate {
+                post("/payment-methods") {
+                    val principal = call.principal<JWTPrincipal>()!!
+                    val userId = principal.payload.getClaim("userId").asInt()
+                    val request = call.receive<UserPaymentMethodRequest>()
+                    userService.createUserPaymentMethod(request, userId)
+                    call.respond(HttpStatusCode.Created)
+                }
+            }
+
+            authenticate {
+                delete("/payment-methods/{id}") {
+                    val id = call.parameters["id"]?.toInt() ?: run {
+                        call.respond(HttpStatusCode.BadRequest)
+                        return@delete
+                    }
+                    userService.deleteUserPaymentMethod(id)
+                    call.respond(HttpStatusCode.NoContent)
+                }
+            }
+            /**
+             * Get user's addresses
+             */
+//            authenticate {
+//                get("/addresses") {
+//                    val principal = call.principal<JWTPrincipal>()!!
+//                    val userId = principal.payload.getClaim("userId").asInt()
+//                    call.respond(HttpStatusCode.OK, userService.getUserAdresses(userId))
+//                }
+//            }
 //            /**
 //             * Add a new address
 //             */

@@ -66,9 +66,9 @@ class OrderRepositoryImpl : OrderRepository {
                 id = resultRow[OrderTable.id].value,
                 user = user,
                 orderDate = LocalDate.parse(resultRow[OrderTable.orderDate].toString()),
-                paymentMethod = UserPaymentMethodDto(
+                paymentMethod = UserPaymentMethodResponse(
                     id = resultRow[UserPaymentMethodTable.id].value,
-                    user = user,
+                    userId = user.id,
                     paymentType = PaymentTypeDto(
                         id = resultRow[PaymentTypeTable.id].value,
                         value = resultRow[PaymentTypeTable.value]

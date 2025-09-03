@@ -12,18 +12,12 @@ import org.example.pc_store.services.AuthService
 import org.example.pc_store.services.CategoryService
 import org.example.pc_store.services.OrderService
 import org.example.pc_store.services.ProductService
+import org.example.pc_store.services.UserService
 import org.koin.core.module.dsl.bind
 import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.module
 
 val appModule = module {
-    singleOf(::ProductRepositoryImpl) { bind<ProductRepository>() }
-    singleOf(::ProductService)
-    singleOf(::CategoryRepositoryImpl) { bind<CategoryRepository>() }
-    singleOf(::CategoryService)
-    singleOf(::OrderRepositoryImpl) { bind<OrderRepository>() }
-    singleOf(::OrderService)
-    singleOf(::UserRepositoryImpl) { bind<UserRepository>() }
     single {
         JwtConfig(
             secret = getProperty("jwt.secret"),
@@ -32,5 +26,13 @@ val appModule = module {
             expiryDays = 365
         )
     }
+    singleOf(::ProductRepositoryImpl) { bind<ProductRepository>() }
+    singleOf(::ProductService)
+    singleOf(::CategoryRepositoryImpl) { bind<CategoryRepository>() }
+    singleOf(::CategoryService)
+    singleOf(::OrderRepositoryImpl) { bind<OrderRepository>() }
+    singleOf(::OrderService)
+    singleOf(::UserRepositoryImpl) { bind<UserRepository>() }
+    singleOf(::UserService)
     singleOf(::AuthService)
 }

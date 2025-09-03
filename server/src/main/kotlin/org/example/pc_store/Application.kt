@@ -14,6 +14,7 @@ import org.example.pc_store.services.AuthService
 import org.example.pc_store.services.CategoryService
 import org.example.pc_store.services.OrderService
 import org.example.pc_store.services.ProductService
+import org.example.pc_store.services.UserService
 import org.jetbrains.exposed.sql.Database
 import org.jetbrains.exposed.sql.SchemaUtils
 import org.jetbrains.exposed.sql.Slf4jSqlDebugLogger
@@ -38,8 +39,9 @@ fun Application.module() {
     val orderService by inject<OrderService>()
     orderRoutes(orderService)
 
+    val userService by inject<UserService>()
     val authService by inject<AuthService>()
-    userRoutes(authService)
+    userRoutes(authService, userService)
 
     routing {
         authenticate {

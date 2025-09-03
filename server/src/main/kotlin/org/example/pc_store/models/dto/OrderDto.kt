@@ -8,7 +8,7 @@ data class OrderResponse(
     val id: Int,
     val user: UserResponse,
     val orderDate: LocalDate,
-    val paymentMethod: UserPaymentMethodDto,
+    val paymentMethod: UserPaymentMethodResponse,
     val shippingAddress: AddressResponse,
     val shippingMethod: ShippingMethodResponse,
     val orderTotal: Float,
