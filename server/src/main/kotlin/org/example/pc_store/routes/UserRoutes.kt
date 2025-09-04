@@ -91,6 +91,16 @@ fun Application.userRoutes(
             /**
              * Get user's addresses
              */
+            authenticate {
+                get("/addresses") {
+                    val principal = call.principal<JWTPrincipal>()!!
+                    val userId = principal.payload.getClaim("userId").asInt()
+                    call.respond(HttpStatusCode.OK, userService.getUserAddresses(userId))
+                }
+            }
+            /**
+             * Add a new address
+             */
 //            authenticate {
 //                get("/addresses") {
 //                    val principal = call.principal<JWTPrincipal>()!!

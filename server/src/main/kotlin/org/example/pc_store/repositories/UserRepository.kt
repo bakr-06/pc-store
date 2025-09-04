@@ -19,6 +19,8 @@ interface UserRepository {
 
     fun getUserPaymentMethods(userId: Int): List<UserPaymentMethodResponse>
 
+    fun getUserAddresses(userId: Int): List<UserAddressDto>
+
     fun createUser(userRequest: UserSignupRequest)
 
     fun createUserPaymentMethods(userPaymentMethodRequest: UserPaymentMethodRequest, userId: Int)

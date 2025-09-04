@@ -1,8 +1,6 @@
 package org.example.pc_store.repositories.implementation
 
-import org.example.pc_store.models.db.PaymentTypeTable
-import org.example.pc_store.models.db.UserPaymentMethodTable
-import org.example.pc_store.models.db.UserTable
+import org.example.pc_store.models.db.*
 import org.example.pc_store.models.dto.*
 import org.example.pc_store.repositories.UserRepository
 import org.jetbrains.exposed.exceptions.ExposedSQLException
