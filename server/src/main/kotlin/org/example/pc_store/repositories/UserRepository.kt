@@ -1,7 +1,7 @@
 package org.example.pc_store.repositories
 
-import org.example.pc_store.models.dto.AddressResponse
-import org.example.pc_store.models.dto.UserLoginRequest
+import org.example.pc_store.models.dto.UserAddressRequest
+import org.example.pc_store.models.dto.UserAddressResponse
 import org.example.pc_store.models.dto.UserPaymentMethodRequest
 import org.example.pc_store.models.dto.UserPaymentMethodResponse
 import org.example.pc_store.models.dto.UserResponse
@@ -19,11 +19,13 @@ interface UserRepository {
 
     fun getUserPaymentMethods(userId: Int): List<UserPaymentMethodResponse>
 
-    fun getUserAddresses(userId: Int): List<UserAddressDto>
+    fun getUserAddresses(userId: Int): List<UserAddressResponse>
 
     fun createUser(userRequest: UserSignupRequest)
 
     fun createUserPaymentMethods(userPaymentMethodRequest: UserPaymentMethodRequest, userId: Int)
+
+    fun createUserAddress(userAddressRequest: UserAddressRequest, userId: Int)
 
     fun updateUser(userRequest: UserSignupRequest)
 

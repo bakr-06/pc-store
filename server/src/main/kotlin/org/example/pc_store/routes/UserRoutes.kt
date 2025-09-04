@@ -1,5 +1,6 @@
 package org.example.pc_store.routes
 
+import io.ktor.client.call.NoTransformationFoundException
 import io.ktor.http.*
 import io.ktor.server.application.*
 import io.ktor.server.auth.authenticate
@@ -8,6 +9,7 @@ import io.ktor.server.auth.principal
 import io.ktor.server.request.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
+import org.example.pc_store.models.dto.UserAddressRequest
 import org.example.pc_store.models.dto.UserLoginRequest
 import org.example.pc_store.models.dto.UserPaymentMethodRequest
 import org.example.pc_store.models.dto.UserSignupRequest
@@ -26,7 +28,7 @@ fun Application.userRoutes(
                 request.validate()
                 authService.signup(request)
             } catch (e: IllegalArgumentException) {
-                call.respond(HttpStatusCode.BadRequest, e.message ?: "Invalid Signup Request")
+                call.respond(HttpStatusCode.BadRequest, "Invalid Signup Request")
             }
             call.respond(HttpStatusCode.Created)
         }
@@ -101,17 +103,21 @@ fun Application.userRoutes(
             /**
              * Add a new address
              */
-//            authenticate {
-//                get("/addresses") {
-//                    val principal = call.principal<JWTPrincipal>()!!
-//                    val userId = principal.payload.getClaim("userId").asInt()
-//                    call.respond(HttpStatusCode.OK, userService.getUserAdresses(userId))
-//                }
-//            }
-//            /**
-//             * Add a new address
-//             */
-//            post("/addresses") { }
+            authenticate {
+                post("/addresses") {
+                    try {
+                        val principal = call.principal<JWTPrincipal>()!!
+                        val userId = principal.payload.getClaim("userId").asInt()
+                        val request = call.receive<UserAddressRequest>()
+                        userService.createUserAddress(request, userId)
+                        call.respond(HttpStatusCode.Created)
+                    } catch (e: NullPointerException) {
+                        call.respond(HttpStatusCode.Unauthorized, "Invalid JWT Token")
+                    } catch (e: NoTransformationFoundException) {
+                        call.respond(HttpStatusCode.BadRequest)
+                    }
+                }
+            }
 //            /**
 //             * delete an address
 //             */

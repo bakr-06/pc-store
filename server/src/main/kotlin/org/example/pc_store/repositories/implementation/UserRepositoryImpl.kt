@@ -82,6 +82,35 @@ class UserRepositoryImpl : UserRepository {
             }
     }
 
+    override fun getUserAddresses(userId: Int): List<UserAddressResponse> {
+        return UserAddressTable
+            .join(UserTable, JoinType.LEFT, onColumn = UserAddressTable.userId, otherColumn = UserTable.id)
+            .join(AddressTable, JoinType.LEFT, onColumn = UserAddressTable.addressId, otherColumn = AddressTable.id)
+            .join(CountryTable, JoinType.LEFT, onColumn = AddressTable.countryId, otherColumn = CountryTable.id)
+            .selectAll()
+            .where { UserAddressTable.userId eq userId }
+            .map {
+                UserAddressResponse(
+                    userId = it[UserAddressTable.userId].value,
+                    address = AddressResponse(
+                        id = it[AddressTable.id].value,
+                        streetNumber = it[AddressTable.streetNumber],
+                        addressLine1 = it[AddressTable.addressLine1],
+                        addressLine2 = it[AddressTable.addressLine2],
+                        city = it[AddressTable.city],
+                        region = it[AddressTable.region],
+                        postalCode = it[AddressTable.postalCode],
+                        country = CountryDto(
+                            id = it[CountryTable.id].value,
+                            name = it[CountryTable.name]
+                        ),
+                        unitNumber = it[AddressTable.unitNumber]
+                    ),
+                    isDefault = it[UserAddressTable.isDefault]
+                )
+            }
+    }
+
     override fun createUser(userRequest: UserSignupRequest) {
         try {
             UserTable.insert {
@@ -105,6 +134,24 @@ class UserRepositoryImpl : UserRepository {
             it[accountNumber] = userPaymentMethodRequest.accountNumber
             it[expiryDate] = userPaymentMethodRequest.expiryDate
             it[isDefault] = userPaymentMethodRequest.isDefault
+        }
+    }
+
+    override fun createUserAddress(userAddressRequest: UserAddressRequest, userId: Int) {
+        val addressId = AddressTable.insertAndGetId {
+            it[unitNumber] = userAddressRequest.address.unitNumber
+            it[streetNumber] = userAddressRequest.address.streetNumber
+            it[addressLine1] = userAddressRequest.address.addressLine1
+            it[addressLine2] = userAddressRequest.address.addressLine2
+            it[city] = userAddressRequest.address.city
+            it[region] = userAddressRequest.address.region
+            it[postalCode] = userAddressRequest.address.postalCode
+            it[countryId] = userAddressRequest.address.countryId
+        }.value
+        UserAddressTable.insert {
+            it[this.userId] = userId
+            it[this.addressId] = addressId
+            it[isDefault] = userAddressRequest.isDefault
         }
     }
 
