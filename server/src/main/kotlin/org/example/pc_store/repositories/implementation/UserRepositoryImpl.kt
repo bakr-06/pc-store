@@ -166,4 +166,8 @@ class UserRepositoryImpl : UserRepository {
     override fun deleteUserPaymentMethod(paymentMethodId: Int) {
         UserPaymentMethodTable.deleteWhere { UserPaymentMethodTable.id eq paymentMethodId }
     }
+
+    override fun deleteUserAddresses(addressId: Int) {
+        AddressTable.deleteWhere { AddressTable.id eq addressId }
+    }
 }

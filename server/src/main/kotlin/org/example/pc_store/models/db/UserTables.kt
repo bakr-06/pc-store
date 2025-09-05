@@ -1,6 +1,7 @@
 package org.example.pc_store.models.db
 
 import org.jetbrains.exposed.dao.id.IntIdTable
+import org.jetbrains.exposed.sql.ReferenceOption
 import org.jetbrains.exposed.sql.Table
 import org.jetbrains.exposed.sql.kotlin.datetime.date
 
@@ -23,7 +24,7 @@ object UserPaymentMethodTable : IntIdTable("user_payment_method") {
 
 object UserAddressTable : Table("user_address") {
     val userId = reference("user_id", UserTable.id)
-    val addressId = reference("address_id", AddressTable.id)
+    val addressId = reference("address_id", AddressTable.id, onDelete = ReferenceOption.CASCADE)
     val isDefault = bool("is_default").default(false)
 }
 

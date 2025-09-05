@@ -9,6 +9,8 @@ import io.ktor.server.auth.jwt.JWTPrincipal
 import io.ktor.server.auth.jwt.jwt
 import io.ktor.server.response.respond
 
+// TODO: Admin Auth
+
 fun Application.configureAuth() {
     authentication {
         jwt {

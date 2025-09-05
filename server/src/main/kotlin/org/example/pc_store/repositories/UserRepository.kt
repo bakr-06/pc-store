@@ -32,4 +32,6 @@ interface UserRepository {
     fun deleteUser(userId: Int)
 
     fun deleteUserPaymentMethod(paymentMethodId: Int)
+
+    fun deleteUserAddresses(adressId: Int)
 }

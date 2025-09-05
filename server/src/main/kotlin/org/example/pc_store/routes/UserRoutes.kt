@@ -1,6 +1,7 @@
 package org.example.pc_store.routes
 
 import io.ktor.client.call.NoTransformationFoundException
+import io.ktor.client.engine.callContext
 import io.ktor.http.*
 import io.ktor.server.application.*
 import io.ktor.server.auth.authenticate
@@ -15,11 +16,13 @@ import org.example.pc_store.models.dto.UserPaymentMethodRequest
 import org.example.pc_store.models.dto.UserSignupRequest
 import org.example.pc_store.models.dto.validate
 import org.example.pc_store.services.AuthService
+import org.example.pc_store.services.OrderService
 import org.example.pc_store.services.UserService
 
 fun Application.userRoutes(
     authService: AuthService,
     userService: UserService,
+    orderService: OrderService
 ) {
     routing {
         post("/signup") {
@@ -52,25 +55,21 @@ fun Application.userRoutes(
                     val userId = principal.payload.getClaim("userId").asInt()
                     call.respondText("Hello, $userId!")
                 }
-            }
 //            /**
 //             * Change user information
 //             */
 //            patch {}
-            /**
-             * Get user payment methods
-             */
-            authenticate {
+                /**
+                 * Get user payment methods
+                 */
                 get("/payment-methods") {
                     val principal = call.principal<JWTPrincipal>()!!
                     val userId = principal.payload.getClaim("userId").asInt()
                     call.respond(HttpStatusCode.OK, userService.getUserPaymentMethods(userId))
                 }
-            }
-            /**
-             * Add a new payment method
-             */
-            authenticate {
+                /**
+                 * Add a new payment method
+                 */
                 post("/payment-methods") {
                     val principal = call.principal<JWTPrincipal>()!!
                     val userId = principal.payload.getClaim("userId").asInt()
@@ -78,9 +77,7 @@ fun Application.userRoutes(
                     userService.createUserPaymentMethod(request, userId)
                     call.respond(HttpStatusCode.Created)
                 }
-            }
 
-            authenticate {
                 delete("/payment-methods/{id}") {
                     val id = call.parameters["id"]?.toInt() ?: run {
                         call.respond(HttpStatusCode.BadRequest)
@@ -89,51 +86,51 @@ fun Application.userRoutes(
                     userService.deleteUserPaymentMethod(id)
                     call.respond(HttpStatusCode.NoContent)
                 }
-            }
-            /**
-             * Get user's addresses
-             */
-            authenticate {
+                /**
+                 * Get user's addresses
+                 */
                 get("/addresses") {
                     val principal = call.principal<JWTPrincipal>()!!
                     val userId = principal.payload.getClaim("userId").asInt()
                     call.respond(HttpStatusCode.OK, userService.getUserAddresses(userId))
-                }
-            }
-            /**
-             * Add a new address
-             */
-            authenticate {
-                post("/addresses") {
-                    try {
-                        val principal = call.principal<JWTPrincipal>()!!
-                        val userId = principal.payload.getClaim("userId").asInt()
-                        val request = call.receive<UserAddressRequest>()
-                        userService.createUserAddress(request, userId)
-                        call.respond(HttpStatusCode.Created)
-                    } catch (e: NullPointerException) {
-                        call.respond(HttpStatusCode.Unauthorized, "Invalid JWT Token")
-                    } catch (e: NoTransformationFoundException) {
-                        call.respond(HttpStatusCode.BadRequest)
+                    /**
+                     * Add a new address
+                     */
+                    post("/addresses") {
+                        try {
+                            val principal = call.principal<JWTPrincipal>()!!
+                            val userId = principal.payload.getClaim("userId").asInt()
+                            val request = call.receive<UserAddressRequest>()
+                            userService.createUserAddress(request, userId)
+                            call.respond(HttpStatusCode.Created)
+                        } catch (e: NullPointerException) {
+                            call.respond(HttpStatusCode.Unauthorized, "Invalid JWT Token")
+                        } catch (e: NoTransformationFoundException) {
+                            call.respond(HttpStatusCode.BadRequest)
+                        }
                     }
                 }
+                /**
+                 * delete an address
+                 */
+                delete("/addresses/{id}") {
+                    val id = call.parameters["id"]?.toInt() ?: run {
+                        call.respond(HttpStatusCode.BadRequest)
+                        return@delete
+                    }
+                    userService.deleteUserAddress(id)
+                    call.respond(HttpStatusCode.NoContent)
+
+                }
+                /**
+                 * Get order history
+                 */
+                get("/orders") {
+                    val principal = call.principal<JWTPrincipal>()!!
+                    val userId = principal.payload.getClaim("userId").asInt()
+                    call.respond(HttpStatusCode.OK, orderService.getOrdersByUserId(userId))
+                }
             }
-//            /**
-//             * delete an address
-//             */
-//            delete("/addresses/{id}") { }
-//            /**
-//             * Get order history
-//             */
-//            get("/orders") {}
-//            /**
-//             * get order by id
-//             */
-//            get("/orders/{id}") {}
-//            /**
-//             * Cancel order by id
-//             */
-//            patch("/orders/{id}/cancel") {}
         }
     }
 }

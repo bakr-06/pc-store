@@ -27,4 +27,8 @@ class UserService(private val userRepository: UserRepository) {
     fun deleteUserPaymentMethod(id: Int) = transaction {
         userRepository.deleteUserPaymentMethod(id)
     }
+
+    fun deleteUserAddress(addressId: Int) = transaction {
+        userRepository.deleteUserAddresses(addressId)
+    }
 }
