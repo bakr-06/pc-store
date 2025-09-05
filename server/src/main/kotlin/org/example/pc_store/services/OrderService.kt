@@ -12,7 +12,7 @@ class OrderService(private val repository: OrderRepository) {
     fun getOrdersByUserId(userId: Int): List<OrderResponse> =
         transaction { repository.getOrdersByUserId(userId) }
 
-    fun getOrder(id: Int): OrderResponse? =
+    fun getOrder(id: Int): OrderResponse =
         transaction { repository.getOrderById(id) }
 
     fun placeOrder(dto: OrderRequest) = transaction {

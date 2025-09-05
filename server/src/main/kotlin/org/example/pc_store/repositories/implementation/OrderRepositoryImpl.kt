@@ -119,12 +119,12 @@ class OrderRepositoryImpl : OrderRepository {
             .toOrderResponse()
     }
 
-    override fun getOrderById(orderId: Int): OrderResponse? {
+    override fun getOrderById(orderId: Int): OrderResponse {
         return join
             .selectAll()
             .where { OrderTable.id eq orderId }
             .toOrderResponse()
-            .firstOrNull()
+            .first()
     }
 
     override fun createOrder(orderRequest: OrderRequest) {

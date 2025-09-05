@@ -1,9 +1,9 @@
 package org.example.pc_store.routes
 
-import io.ktor.http.HttpStatusCode
+import io.ktor.http.*
 import io.ktor.server.application.*
-import io.ktor.server.request.receive
-import io.ktor.server.response.respond
+import io.ktor.server.request.*
+import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import org.example.pc_store.models.dto.OrderRequest
 import org.example.pc_store.services.OrderService
@@ -17,6 +17,16 @@ fun Application.orderRoutes(service: OrderService) = routing {
         service.placeOrder(order)
         call.respond(HttpStatusCode.Created)
     }
+
+    /**
+     * Cancel order
+     */
+    delete("/orders/{id}/cancel") {
+        val orderId = call.parameters["id"]!!.toInt()
+        service.deleteOrder(orderId)
+        call.respond(HttpStatusCode.NoContent)
+    }
+
     // Admin only
     route("/admin/orders") {
         /**
@@ -30,8 +40,12 @@ fun Application.orderRoutes(service: OrderService) = routing {
          */
         get("/{id}") {
             val id = call.parameters["id"] ?: return@get call.respond(HttpStatusCode.BadRequest)
-            val order = service.getOrder(id.toInt()) ?: return@get call.respond(HttpStatusCode.NotFound)
-            call.respond(HttpStatusCode.OK, order)
+            try {
+                val order = service.getOrder(id.toInt())
+                call.respond(HttpStatusCode.OK, order)
+            } catch (e: NoSuchElementException) {
+                return@get call.respond(HttpStatusCode.NotFound)
+            }
         }
         /**
          * Change order status
@@ -41,11 +55,6 @@ fun Application.orderRoutes(service: OrderService) = routing {
             val newStatus = call.receive<String>().toInt()
             service.updateStatus(id.toInt(), newStatus)
             call.respond(HttpStatusCode.OK, newStatus)
-        }
-        delete("/{id}") {
-            val id = call.parameters["id"] ?: return@delete call.respond(HttpStatusCode.BadRequest)
-            service.deleteOrder(id.toInt())
-            return@delete call.respond(HttpStatusCode.OK)
         }
     }
 }

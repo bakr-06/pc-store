@@ -2,7 +2,8 @@ package org.example.pc_store.services
 
 import org.example.pc_store.models.dto.ProductRequest
 import org.example.pc_store.models.dto.ProductResponse
-import org.example.pc_store.models.dto.ReviewDto
+import org.example.pc_store.models.dto.ReviewRequest
+import org.example.pc_store.models.dto.ReviewResponse
 import org.example.pc_store.repositories.ProductRepository
 import org.jetbrains.exposed.sql.transactions.transaction
 
@@ -25,11 +26,11 @@ class ProductService(private val repository: ProductRepository) {
 
     fun deleteProduct(id: Int): Int = transaction { repository.deleteProduct(id) }
 
-    fun getProductReviews(productId: Int): List<ReviewDto> =
+    fun getProductReviews(productId: Int): List<ReviewResponse> =
         transaction { repository.getProductReviews(productId) }
 
-    fun addReview(reviewDto: ReviewDto) =
-        transaction { repository.createReview(reviewDto) }
+    fun addReview(reviewRequest: ReviewRequest, userId: Int) =
+        transaction { repository.createReview(reviewRequest, userId) }
 
     fun deleteReview(id: Int) = transaction { repository.deleteReview(id) }
 }

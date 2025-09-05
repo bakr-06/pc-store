@@ -2,12 +2,16 @@ package org.example.pc_store.routes
 
 import io.ktor.http.*
 import io.ktor.server.application.*
+import io.ktor.server.auth.authenticate
+import io.ktor.server.auth.jwt.JWTPrincipal
+import io.ktor.server.auth.principal
 import io.ktor.server.plugins.BadRequestException
 import io.ktor.server.request.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import org.example.pc_store.models.dto.ProductRequest
-import org.example.pc_store.models.dto.ReviewDto
+import org.example.pc_store.models.dto.ReviewRequest
+import org.example.pc_store.models.dto.ReviewResponse
 import org.example.pc_store.services.ProductService
 
 fun Application.productRoutes(productService: ProductService) {
@@ -37,7 +41,6 @@ fun Application.productRoutes(productService: ProductService) {
              *  Add a new product
              */
             post {
-
                 try {
                     val product = call.receive<ProductRequest>()
                     productService.createProduct(product)
@@ -74,13 +77,7 @@ fun Application.productRoutes(productService: ProductService) {
                 }
                 call.respond(HttpStatusCode.OK)
             }
-            /*
-             * Add a review to a product
-             */
-            post("/{id}/reviews") {
-                val review = call.receive<ReviewDto>()
-                productService.addReview(review)
-            }
+
             /**
              * Get reviews for a product
              */
@@ -88,13 +85,25 @@ fun Application.productRoutes(productService: ProductService) {
                 val productId = call.parameters["id"] ?: return@get call.respond(HttpStatusCode.BadRequest)
                 productService.getProductReviews(productId.toInt())
             }
-            /**
-             * Delete a review on a product
-             * Admin only
-             */
-            delete("/{id}/reviews/{reviewId}") {
-                val reviewId = call.parameters["reviewId"] ?: return@delete call.respond(HttpStatusCode.BadRequest)
-                productService.deleteReview(reviewId.toInt())
+
+            authenticate {
+                /*
+                 * Add a review to a product
+                 */
+                post("/{id}/reviews") {
+                    val principal = call.principal<JWTPrincipal>()!!
+                    val userId = principal.payload.getClaim("userId").asInt()
+                    val review = call.receive<ReviewRequest>()
+                    productService.addReview(review, userId)
+                }
+                /**
+                 * Delete a review on a product
+                 * Admin only
+                 */
+                delete("/{id}/reviews/{reviewId}") {
+                    val reviewId = call.parameters["reviewId"] ?: return@delete call.respond(HttpStatusCode.BadRequest)
+                    productService.deleteReview(reviewId.toInt())
+                }
             }
         }
     }

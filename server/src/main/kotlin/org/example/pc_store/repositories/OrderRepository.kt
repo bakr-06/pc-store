@@ -9,7 +9,7 @@ interface OrderRepository {
 
     fun getOrdersByUserId(id: Int): List<OrderResponse>
 
-    fun getOrderById(orderId: Int): OrderResponse?
+    fun getOrderById(orderId: Int): OrderResponse
 
     fun createOrder(orderRequest: OrderRequest)
 

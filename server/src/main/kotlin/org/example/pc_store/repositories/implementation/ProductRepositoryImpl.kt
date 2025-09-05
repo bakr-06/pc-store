@@ -1,12 +1,14 @@
 package org.example.pc_store.repositories.implementation
 
+import io.ktor.server.auth.UserIdPrincipal
 import org.example.pc_store.models.db.ProductItemTable
 import org.example.pc_store.models.db.ProductTable
 import org.example.pc_store.models.db.UserReviewTable
 import org.example.pc_store.models.db.UserReviewTable.ratingValue
 import org.example.pc_store.models.dto.ProductRequest
 import org.example.pc_store.models.dto.ProductResponse
-import org.example.pc_store.models.dto.ReviewDto
+import org.example.pc_store.models.dto.ReviewRequest
+import org.example.pc_store.models.dto.ReviewResponse
 import org.example.pc_store.repositories.ProductRepository
 import org.jetbrains.exposed.sql.JoinType
 import org.jetbrains.exposed.sql.SqlExpressionBuilder.eq
@@ -93,12 +95,12 @@ class ProductRepositoryImpl : ProductRepository {
 
     override fun deleteProduct(id: Int): Int = ProductTable.deleteWhere { ProductTable.id eq id }
 
-    override fun getProductReviews(id: Int): List<ReviewDto> =
+    override fun getProductReviews(id: Int): List<ReviewResponse> =
         UserReviewTable
             .selectAll()
             .where { UserReviewTable.orderedProductId eq id }
             .map {
-                ReviewDto(
+                ReviewResponse(
                     id = it[UserReviewTable.id].value,
                     userId = it[UserReviewTable.userId].value,
                     orderedProductId = it[UserReviewTable.orderedProductId].value,
@@ -107,11 +109,11 @@ class ProductRepositoryImpl : ProductRepository {
             }
 
 
-    override fun createReview(reviewDto: ReviewDto) {
+    override fun createReview(reviewRequest: ReviewRequest, userId: Int) {
         UserReviewTable.insert {
-            it[userId] = reviewDto.userId
-            it[orderedProductId] = reviewDto.orderedProductId
-            it[ratingValue] = BigDecimal(reviewDto.ratingValue)
+            it[this.userId] = userId
+            it[orderedProductId] = reviewRequest.orderedProductId
+            it[ratingValue] = BigDecimal(reviewRequest.ratingValue)
         }
     }
 

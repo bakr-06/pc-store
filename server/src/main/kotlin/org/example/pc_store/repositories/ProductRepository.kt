@@ -2,7 +2,8 @@ package org.example.pc_store.repositories
 
 import org.example.pc_store.models.dto.ProductRequest
 import org.example.pc_store.models.dto.ProductResponse
-import org.example.pc_store.models.dto.ReviewDto
+import org.example.pc_store.models.dto.ReviewRequest
+import org.example.pc_store.models.dto.ReviewResponse
 
 interface ProductRepository {
 
@@ -18,9 +19,9 @@ interface ProductRepository {
 
     fun deleteProduct(id: Int): Int
 
-    fun getProductReviews(id: Int): List<ReviewDto>
+    fun getProductReviews(id: Int): List<ReviewResponse>
 
-    fun createReview(reviewDto: ReviewDto)
+    fun createReview(reviewRequest: ReviewRequest, userId: Int)
 
     fun deleteReview(id: Int): Int
 
