@@ -8,7 +8,7 @@ interface CategoryRepository {
 
     fun getSubcategories(categoryId: Int): List<CategoryDto>
 
-    fun getCategoryById(categoryId: Int): CategoryDto?
+    fun getCategoryById(categoryId: Int): CategoryDto
 
     fun createCategory(category: CategoryDto)
 

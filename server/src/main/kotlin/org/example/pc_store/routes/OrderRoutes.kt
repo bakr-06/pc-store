@@ -2,6 +2,7 @@ package org.example.pc_store.routes
 
 import io.ktor.http.*
 import io.ktor.server.application.*
+import io.ktor.server.auth.authenticate
 import io.ktor.server.request.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
@@ -12,19 +13,20 @@ fun Application.orderRoutes(service: OrderService) = routing {
     /**
      * Place a new order
      */
-    post("/orders") {
-        val order = call.receive<OrderRequest>()
-        service.placeOrder(order)
-        call.respond(HttpStatusCode.Created)
-    }
-
-    /**
-     * Cancel order
-     */
-    delete("/orders/{id}/cancel") {
-        val orderId = call.parameters["id"]!!.toInt()
-        service.deleteOrder(orderId)
-        call.respond(HttpStatusCode.NoContent)
+    authenticate {
+        post("/orders") {
+            val order = call.receive<OrderRequest>()
+            service.placeOrder(order)
+            call.respond(HttpStatusCode.Created)
+        }
+        /**
+         * Cancel order
+         */
+        delete("/orders/{id}/cancel") {
+            val orderId = call.parameters["id"]!!.toInt()
+            service.deleteOrder(orderId)
+            call.respond(HttpStatusCode.NoContent)
+        }
     }
 
     // Admin only
@@ -41,10 +43,9 @@ fun Application.orderRoutes(service: OrderService) = routing {
         get("/{id}") {
             val id = call.parameters["id"] ?: return@get call.respond(HttpStatusCode.BadRequest)
             try {
-                val order = service.getOrder(id.toInt())
-                call.respond(HttpStatusCode.OK, order)
+                call.respond(HttpStatusCode.OK, service.getOrder(id.toInt()))
             } catch (e: NoSuchElementException) {
-                return@get call.respond(HttpStatusCode.NotFound)
+                return@get call.respond(HttpStatusCode.BadRequest, "no order with id $id")
             }
         }
         /**

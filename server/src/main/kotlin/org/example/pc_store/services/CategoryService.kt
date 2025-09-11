@@ -15,7 +15,7 @@ class CategoryService(private val repository: CategoryRepository) {
             repository.getSubcategories(parentCategoryId)
         }
 
-    fun getCategoryById(categoryId: Int): CategoryDto? =
+    fun getCategoryById(categoryId: Int): CategoryDto =
         transaction {
             repository.getCategoryById(categoryId)
         }

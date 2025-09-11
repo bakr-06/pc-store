@@ -57,7 +57,7 @@ class ProductRepositoryImpl : ProductRepository {
             }
 
 
-    override fun getProductById(id: Int): ProductResponse? =
+    override fun getProductById(id: Int): ProductResponse =
         ProductTable.join(
             ProductItemTable,
             JoinType.INNER,
@@ -74,7 +74,7 @@ class ProductRepositoryImpl : ProductRepository {
                     categoryId = it[ProductTable.categoryId].value,
                     price = it[ProductItemTable.price]
                 )
-            }.firstOrNull()
+            }.first()
 
     override fun createProduct(productRequest: ProductRequest) {
         val id = ProductTable.insert {

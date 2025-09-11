@@ -11,7 +11,6 @@ import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import org.example.pc_store.models.dto.ProductRequest
 import org.example.pc_store.models.dto.ReviewRequest
-import org.example.pc_store.models.dto.ReviewResponse
 import org.example.pc_store.services.ProductService
 
 fun Application.productRoutes(productService: ProductService) {
@@ -32,9 +31,11 @@ fun Application.productRoutes(productService: ProductService) {
              */
             get("/{id}") {
                 val id = call.parameters["id"]?.toIntOrNull() ?: return@get call.respond(HttpStatusCode.BadRequest)
-                val product =
-                    productService.getProductById(id) ?: return@get call.respond(HttpStatusCode.NotFound)
-                call.respond(HttpStatusCode.OK, product)
+                try {
+                    call.respond(HttpStatusCode.OK, productService.getProductById(id))
+                } catch (e: NoSuchElementException) {
+                    call.respond(HttpStatusCode.BadRequest)
+                }
             }
             // Admin endpoints
             /**
@@ -73,7 +74,7 @@ fun Application.productRoutes(productService: ProductService) {
                 val id = call.parameters["id"]?.toIntOrNull() ?: return@delete call.respond(HttpStatusCode.BadRequest)
 
                 if (productService.deleteProduct(id) == 0) {
-                    return@delete call.respond(HttpStatusCode.NotFound, "Product not found")
+                    return@delete call.respond(HttpStatusCode.BadRequest, "Product not found")
                 }
                 call.respond(HttpStatusCode.OK)
             }

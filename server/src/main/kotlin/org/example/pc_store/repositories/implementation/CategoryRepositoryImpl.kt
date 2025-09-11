@@ -37,7 +37,7 @@ class CategoryRepositoryImpl : CategoryRepository {
             }
 
 
-    override fun getCategoryById(categoryId: Int): CategoryDto? =
+    override fun getCategoryById(categoryId: Int): CategoryDto =
         ProductCategoryTable
             .selectAll()
             .where { ProductCategoryTable.id eq categoryId }
@@ -47,7 +47,7 @@ class CategoryRepositoryImpl : CategoryRepository {
                     parentCategoryId = it[parentCategoryId]?.value,
                     categoryName = it[categoryName],
                 )
-            }.firstOrNull()
+            }.first()
 
 
     override fun createCategory(category: CategoryDto) {

@@ -14,7 +14,7 @@ class ProductService(private val repository: ProductRepository) {
     fun getProductsByCategoryId(categoryId: Int): List<ProductResponse> =
         transaction { repository.getProductsByCategoryId(categoryId) }
 
-    fun getProductById(id: Int): ProductResponse? =
+    fun getProductById(id: Int): ProductResponse =
         transaction { repository.getProductById(id) }
 
     fun createProduct(productRequest: ProductRequest) =

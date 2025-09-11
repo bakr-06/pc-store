@@ -11,7 +11,7 @@ interface ProductRepository {
 
     fun getProductsByCategoryId(categoryId: Int): List<ProductResponse>
 
-    fun getProductById(id: Int): ProductResponse?
+    fun getProductById(id: Int): ProductResponse
 
     fun createProduct(productRequest: ProductRequest)
 

@@ -18,11 +18,12 @@ fun Application.categoryRoutes(categoryService: CategoryService) {
                 call.respond(categoryService.getAllCategories())
             }
             get("/{id}") {
-                val categoryId = call.parameters["id"] ?: return@get call.respond(HttpStatusCode.BadRequest)
-                val category = categoryService.getCategoryById(categoryId.toInt()) ?: return@get call.respond(
-                    HttpStatusCode.NotFound
-                )
-                call.respond(category)
+                val categoryId = call.parameters["id"]?.toIntOrNull() ?: return@get call.respond(HttpStatusCode.BadRequest)
+                try {
+                    call.respond(HttpStatusCode.OK, categoryService.getCategoryById(categoryId))
+                } catch (e: NoSuchElementException) {
+                    call.respond(HttpStatusCode.BadRequest, "no category with id $categoryId")
+                }
             }
             get("/{id}/subcategories") {
                 val categoryId = call.parameters["id"] ?: return@get call.respond(HttpStatusCode.BadRequest)
