@@ -26,10 +26,14 @@ data class ProductDetailsResponse(
     val sku: String,
     val variations: List<VariationDto>
 )
-
 @Serializable
 data class ProductRequest(
-    val id: Int
+    val name: String,
+    val description: String,
+    val price: Float,
+    val categoryId: Int,
+    val quantity: Int,
+    val sku: String
 )
 
 @Serializable
@@ -48,7 +52,7 @@ data class VariationDto(
 )
 
 fun Query.toProductResponse(): List<ProductResponse> {
-    return this.map {
+    this.map {
         ProductResponse(
             id = it[ProductTable.id].value,
             categoryId = it[ProductTable.categoryId].value,
