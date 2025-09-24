@@ -17,6 +17,8 @@ import org.example.pc_store.models.dto.VariationDto
 import org.example.pc_store.models.dto.toProductResponse
 import org.example.pc_store.repositories.ProductRepository
 import org.jetbrains.exposed.sql.JoinType
+import org.jetbrains.exposed.sql.SqlExpressionBuilder.eq
+import org.jetbrains.exposed.sql.deleteWhere
 import org.jetbrains.exposed.sql.insert
 import org.jetbrains.exposed.sql.selectAll
 import java.math.BigDecimal
@@ -40,6 +42,7 @@ class ProductRepositoryImpl : ProductRepository {
             otherColumn = ProductItemTable.productId
         )
             .selectAll()
+            .where { ProductTable.categoryId eq categoryId }
             .toProductResponse()
 
 
@@ -51,6 +54,7 @@ class ProductRepositoryImpl : ProductRepository {
             otherColumn = ProductItemTable.productId
         )
             .selectAll()
+            .where { ProductTable.id eq id }
             .toProductResponse()
             .first()
 
@@ -139,9 +143,7 @@ class ProductRepositoryImpl : ProductRepository {
         TODO("Not yet implemented")
     }
 
-    override fun deleteProduct(id: Int): Int {
-        TODO("Not yet implemented")
-    }
+    override fun deleteProduct(id: Int) = ProductTable.deleteWhere { ProductTable.id eq id }
 
     override fun getProductReviews(id: Int): List<ReviewResponse> =
         UserReviewTable
@@ -164,7 +166,5 @@ class ProductRepositoryImpl : ProductRepository {
         }
     }
 
-    override fun deleteReview(id: Int): Int {
-        TODO("Not yet implemented")
-    }
+    override fun deleteReview(id: Int) = UserReviewTable.deleteWhere { UserReviewTable.id eq id }
 }
