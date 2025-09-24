@@ -11,6 +11,7 @@ import org.example.pc_store.models.dto.ProductResponse
 import org.example.pc_store.models.dto.ReviewRequest
 import org.example.pc_store.models.dto.ReviewResponse
 import org.example.pc_store.models.dto.VariationDto
+import org.example.pc_store.models.dto.toProductResponse
 import org.example.pc_store.repositories.ProductRepository
 import org.jetbrains.exposed.sql.JoinType
 import org.jetbrains.exposed.sql.selectAll
@@ -24,17 +25,7 @@ class ProductRepositoryImpl : ProductRepository {
             otherColumn = ProductItemTable.productId
         )
             .selectAll()
-            .map {
-                ProductResponse(
-                    id = it[ProductTable.id].value,
-                    categoryId = it[ProductTable.categoryId].value,
-                    name = it[ProductTable.name],
-                    description = it[ProductTable.description],
-                    price = it[ProductItemTable.price],
-                    stockStatus = it[ProductItemTable.quantity] > 0
-                )
-            }
-
+            .toProductResponse()
 
     override fun getProductsByCategoryId(categoryId: Int): List<ProductResponse> {
         TODO("Not yet implemented")

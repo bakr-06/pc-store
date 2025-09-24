@@ -1,6 +1,9 @@
 package org.example.pc_store.models.dto
 
 import kotlinx.serialization.Serializable
+import org.example.pc_store.models.db.ProductItemTable
+import org.example.pc_store.models.db.ProductTable
+import org.jetbrains.exposed.sql.Query
 
 @Serializable
 data class ProductResponse(
@@ -43,3 +46,16 @@ data class VariationDto(
     val key: String,
     val value: List<String>
 )
+
+fun Query.toProductResponse(): List<ProductResponse> {
+    return this.map {
+        ProductResponse(
+            id = it[ProductTable.id].value,
+            categoryId = it[ProductTable.categoryId].value,
+            name = it[ProductTable.name],
+            description = it[ProductTable.description],
+            price = it[ProductItemTable.price],
+            stockStatus = it[ProductItemTable.quantity] > 0
+        )
+    }
+}
