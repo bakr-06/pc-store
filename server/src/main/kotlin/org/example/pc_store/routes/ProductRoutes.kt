@@ -37,6 +37,14 @@ fun Application.productRoutes(productService: ProductService) {
                     call.respond(HttpStatusCode.BadRequest)
                 }
             }
+            get("/{id}/details") {
+                val id = call.parameters["id"]?.toIntOrNull() ?: return@get call.respond(HttpStatusCode.BadRequest)
+                try {
+                    call.respond(HttpStatusCode.OK, productService.getProductDetailsById(id))
+                } catch (e: NoSuchElementException) {
+                    call.respond(HttpStatusCode.BadRequest)
+                }
+            }
             // Admin endpoints
             /**
              *  Add a new product

@@ -5,28 +5,41 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class ProductResponse(
     val id: Int,
+    val categoryId: Int,
     val name: String,
     val description: String,
     val price: Float,
+    val stockStatus: Boolean
+)
+
+@Serializable
+data class ProductDetailsResponse(
+    val id: Int,
     val categoryId: Int,
-    val variants: List<VariantDto> = emptyList(),
-    val isInStock: Boolean = true
+    val name: String,
+    val description: String,
+    val price: Float,
+    val quantity: Int,
+    val sku: String,
+    val variations: List<VariationDto>
 )
 
 @Serializable
 data class ProductRequest(
-    val name: String,
-    val description: String,
-    val price: Float,
-    val categoryId: Int,
-    val quantity: Int,
-    val sku: String
+    val id: Int
 )
 
 @Serializable
-data class VariantDto(
-    val id: Int,               // ProductItemTable.id
-    val sku: String,           // ProductItemTable.sku
-    val availableQuantity: Int, // ProductItemTable.quantity
-    val options: Map<String, String> // e.g., "Color" to "Red" (from VariationOptionTable)
+data class ProductItemDto(
+    val id: Int,
+    val productId: Int,
+    val sku: String,
+    val price: Double,
+    val qty: Int
+)
+
+@Serializable
+data class VariationDto(
+    val key: String,
+    val value: List<String>
 )
