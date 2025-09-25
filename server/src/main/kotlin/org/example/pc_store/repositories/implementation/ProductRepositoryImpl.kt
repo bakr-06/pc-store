@@ -65,21 +65,6 @@ class ProductRepositoryImpl : ProductRepository {
             JoinType.LEFT,
             onColumn = ProductTable.id,
             otherColumn = ProductItemTable.productId
-        ).join(
-            ProductConfigurationTable,
-            JoinType.LEFT,
-            onColumn = ProductItemTable.id,
-            otherColumn = ProductConfigurationTable.productItemId
-        ).join(
-            VariationOptionTable,
-            JoinType.LEFT,
-            onColumn = ProductConfigurationTable.variationOptionId,
-            otherColumn = VariationOptionTable.id
-        ).join(
-            VariationTable,
-            JoinType.LEFT,
-            onColumn = VariationOptionTable.variationId,
-            otherColumn = VariationTable.id
         )
             .selectAll()
             .where { ProductTable.id eq id }
