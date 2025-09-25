@@ -18,21 +18,26 @@ import org.koin.ktor.ext.inject
 
 fun main(args: Array<String>) = EngineMain.main(args)
 
+// TODO: Add shopping cart functionality
 fun Application.module() {
     configureKoin()
     configureSerialization()
     configureAuth()
     configureDatabase()
 
+    // TODO: Implement updates for products
     val productService by inject<ProductService>()
     productRoutes(productService)
 
+    // TODO: Implement updates for categories
     val categoryService by inject<CategoryService>()
     categoryRoutes(categoryService)
 
+    // TODO: Implement updates for orders
     val orderService by inject<OrderService>()
     orderRoutes(orderService)
 
+    // TODO: Implement updates for users
     val userService by inject<UserService>()
     val authService by inject<AuthService>()
     userRoutes(authService, userService, orderService)
