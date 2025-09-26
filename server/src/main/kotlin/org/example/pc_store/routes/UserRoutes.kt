@@ -1,28 +1,24 @@
 package org.example.pc_store.routes
 
-import io.ktor.client.call.NoTransformationFoundException
-import io.ktor.client.engine.callContext
+import io.ktor.client.call.*
 import io.ktor.http.*
 import io.ktor.server.application.*
-import io.ktor.server.auth.authenticate
-import io.ktor.server.auth.jwt.JWTPrincipal
-import io.ktor.server.auth.principal
+import io.ktor.server.auth.*
+import io.ktor.server.auth.jwt.*
 import io.ktor.server.request.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
-import org.example.pc_store.models.dto.UserAddressRequest
-import org.example.pc_store.models.dto.UserLoginRequest
-import org.example.pc_store.models.dto.UserPaymentMethodRequest
-import org.example.pc_store.models.dto.UserSignupRequest
-import org.example.pc_store.models.dto.validate
+import org.example.pc_store.models.dto.*
 import org.example.pc_store.services.AuthService
 import org.example.pc_store.services.OrderService
+import org.example.pc_store.services.ShoppingCartService
 import org.example.pc_store.services.UserService
 
 fun Application.userRoutes(
     authService: AuthService,
     userService: UserService,
-    orderService: OrderService
+    orderService: OrderService,
+    shoppingCartService: ShoppingCartService
 ) {
     routing {
         post("/signup") {
@@ -62,6 +58,22 @@ fun Application.userRoutes(
                 /**
                  * Get user payment methods
                  */
+
+                get("/shopping_cart") {
+                    val principal = call.principal<JWTPrincipal>()!!
+                    val userId = principal.payload.getClaim("userId").asInt()
+                    try {
+                        call.respond(HttpStatusCode.OK, shoppingCartService.getCartByUserId(userId))
+                    } catch (e: NoSuchElementException) {
+                        call.respond(HttpStatusCode.BadRequest, "There is no shopping cart for user $userId")
+                    }
+                }
+
+                post("/shopping_cart") {
+                    val request = call.receive<ShoppingCartRequest>()
+                    shoppingCartService.addItemToShoppingCart(request)
+                }
+
                 get("/payment-methods") {
                     val principal = call.principal<JWTPrincipal>()!!
                     val userId = principal.payload.getClaim("userId").asInt()

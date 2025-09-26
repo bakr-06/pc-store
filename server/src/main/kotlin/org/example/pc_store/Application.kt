@@ -40,7 +40,8 @@ fun Application.module() {
     // TODO: Implement updates for users
     val userService by inject<UserService>()
     val authService by inject<AuthService>()
-    userRoutes(authService, userService, orderService)
+    val shoppingCartService by inject<ShoppingCartService>()
+    userRoutes(authService, userService, orderService, shoppingCartService)
 
     routing {
         authenticate {
