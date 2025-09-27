@@ -5,6 +5,7 @@ import io.ktor.http.*
 import io.ktor.server.application.*
 import io.ktor.server.auth.*
 import io.ktor.server.auth.jwt.*
+import io.ktor.server.plugins.BadRequestException
 import io.ktor.server.request.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
@@ -70,8 +71,24 @@ fun Application.userRoutes(
                 }
 
                 post("/shopping_cart") {
+                    val principal = call.principal<JWTPrincipal>()!!
+                    val userId = principal.payload.getClaim("userId").asInt()
                     val request = call.receive<ShoppingCartRequest>()
-                    shoppingCartService.addItemToShoppingCart(request)
+                    try {
+                        shoppingCartService.addItemToShoppingCart(request, userId)
+                        call.respond(HttpStatusCode.OK)
+                    } catch (e: BadRequestException) {
+                        return@post call.respond(HttpStatusCode.BadRequest, e.message ?: "Invalid item id")
+                    }
+                }
+
+                delete("/shopping_cart/{id}") {
+                    val id = call.parameters["id"]?.toInt() ?: return@delete call.respond(HttpStatusCode.BadRequest)
+                    try {
+                        call.respond(HttpStatusCode.NoContent, shoppingCartService.deleteItemFromCart(id))
+                    } catch (e: BadRequestException) {
+                        return@delete call.respond(HttpStatusCode.BadRequest, e.message ?: "Bad Request")
+                    }
                 }
 
                 get("/payment-methods") {

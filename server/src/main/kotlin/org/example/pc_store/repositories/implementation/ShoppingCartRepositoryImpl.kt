@@ -66,9 +66,9 @@ class ShoppingCartRepositoryImpl : ShoppingCartRepository {
         }
     }
 
-    override fun addItemToCart(cartItemRequest: ShoppingCartRequest) {
+    override fun addItemToCart(cartItemRequest: ShoppingCartRequest, cartId: Int) {
         ShoppingCartItemTable.insert {
-            it[cartId] = cartItemRequest.cartId
+            it[this.cartId] = cartId
             it[productItemId] = cartItemRequest.productItemId
             it[quantity] = cartItemRequest.quantity
         }
@@ -78,9 +78,7 @@ class ShoppingCartRepositoryImpl : ShoppingCartRepository {
         TODO("Not yet implemented")
     }
 
-    override fun deleteItemFromCart(cartItemId: Int) {
-        ShoppingCartItemTable.deleteWhere { id eq cartItemId }
-    }
+    override fun deleteItemFromCart(cartItemId: Int) = ShoppingCartItemTable.deleteWhere { id eq cartItemId }
 
     override fun deleteCart(cartId: Int) {
         ShoppingCartTable.deleteWhere { id eq cartId }

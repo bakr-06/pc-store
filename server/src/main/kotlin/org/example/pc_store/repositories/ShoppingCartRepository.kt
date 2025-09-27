@@ -13,12 +13,12 @@ interface ShoppingCartRepository {
 
     fun createCart(userId: Int)
 
-    fun addItemToCart(cartItemRequest: ShoppingCartRequest)
+    fun addItemToCart(cartItemRequest: ShoppingCartRequest, cartId: Int)
 
     // FUCK UPDATES
     fun updateQuantity(itemId: Int, newQuantity: Int)
 
-    fun deleteItemFromCart(cartItemId: Int)
+    fun deleteItemFromCart(cartItemId: Int): Int
 
     fun deleteCart(cartId: Int)
 

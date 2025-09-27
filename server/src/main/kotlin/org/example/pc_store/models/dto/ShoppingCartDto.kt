@@ -4,7 +4,6 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class ShoppingCartRequest(
-    val cartId: Int,
     val productItemId: Int,
     val quantity: Int,
 )
