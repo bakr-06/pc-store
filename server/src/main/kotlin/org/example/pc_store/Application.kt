@@ -18,7 +18,6 @@ import org.koin.ktor.ext.inject
 
 fun main(args: Array<String>) = EngineMain.main(args)
 
-// TODO: Add shopping cart functionality
 fun Application.module() {
     configureKoin()
     configureSerialization()
