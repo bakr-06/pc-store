@@ -60,7 +60,8 @@ class OrderRepositoryImpl : OrderRepository {
                 email = resultRow[UserTable.email],
                 phoneNumber = resultRow[UserTable.phoneNumber],
                 password = resultRow[UserTable.password],
-                salt = resultRow[UserTable.salt]
+                salt = resultRow[UserTable.salt],
+                isAdmin = resultRow[UserTable.isAdmin],
             )
             OrderResponse(
                 id = resultRow[OrderTable.id].value,

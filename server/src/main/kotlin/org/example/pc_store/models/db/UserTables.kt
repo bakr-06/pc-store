@@ -11,6 +11,7 @@ object UserTable : IntIdTable("site_user") {
     val phoneNumber = varchar("phone_number", 255)
     val password = varchar("password", 255)
     val salt = varchar("salt", 32)
+    val isAdmin = bool("is_admin").default(false)
 }
 
 object UserPaymentMethodTable : IntIdTable("user_payment_method") {

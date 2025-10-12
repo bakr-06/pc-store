@@ -10,9 +10,10 @@ class JwtConfig(
     private val audience: String,
     private val expiryDays: Int = 30
 ) {
-    fun makeToken(userId: Int): String = JWT.create()
+    fun makeToken(userId: Int, isAdmin: Boolean): String = JWT.create()
         .withAudience(audience)
         .withIssuer(issuer)
+        .withClaim("isAdmin", isAdmin)
         .withClaim("userId", userId)
         .withExpiresAt(Date(System.currentTimeMillis() + expiryDays * 86_400_000))
         .sign(Algorithm.HMAC256(secret))

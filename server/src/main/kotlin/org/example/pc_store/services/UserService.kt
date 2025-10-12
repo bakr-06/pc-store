@@ -8,6 +8,13 @@ import org.example.pc_store.repositories.UserRepository
 import org.jetbrains.exposed.sql.transactions.transaction
 
 class UserService(private val userRepository: UserRepository) {
+
+    fun getUserById(userId: Int) = transaction {
+        userRepository.getUserById(userId)
+    }
+    fun getUserByUsername(username: String) = transaction {
+        userRepository.getUserByUsername(username)
+    }
     fun getUserPaymentMethods(userId: Int): List<UserPaymentMethodResponse> = transaction {
         userRepository.getUserPaymentMethods(userId)
     }

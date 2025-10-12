@@ -2,6 +2,7 @@ package org.example.pc_store
 
 import io.ktor.server.application.*
 import io.ktor.server.auth.*
+import io.ktor.server.auth.jwt.JWTPrincipal
 import io.ktor.server.netty.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
@@ -45,6 +46,10 @@ fun Application.module() {
     routing {
         authenticate {
             get("/") {
+                val principal = call.principal<JWTPrincipal>()!!
+                val userId = principal.payload.getClaim("userId").asInt()
+                val isAdmin = principal.payload.getClaim("isAdmin").asBoolean()
+                log.info("User $userId isAdmin $isAdmin")
                 call.respondText("Ktor: ${Greeting().greet()} ")
             }
         }

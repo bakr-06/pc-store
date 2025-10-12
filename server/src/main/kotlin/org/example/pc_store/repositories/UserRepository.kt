@@ -11,11 +11,11 @@ interface UserRepository {
 
     fun getAllUsers(): List<UserResponse>
 
-    fun getUserById(id: Int): UserResponse?
+    fun getUserById(id: Int): UserResponse
 
-    fun getUserByUsername(username: String): UserResponse?
+    fun getUserByUsername(username: String): UserResponse
 
-    fun getUserByEmail(email: String): UserResponse?
+    fun getUserByEmail(email: String): UserResponse
 
     fun getUserPaymentMethods(userId: Int): List<UserPaymentMethodResponse>
 
@@ -33,5 +33,5 @@ interface UserRepository {
 
     fun deleteUserPaymentMethod(paymentMethodId: Int)
 
-    fun deleteUserAddresses(adressId: Int)
+    fun deleteUserAddresses(addressId: Int)
 }

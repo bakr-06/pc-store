@@ -10,7 +10,7 @@ import org.jetbrains.exposed.sql.SqlExpressionBuilder.eq
 class UserRepositoryImpl : UserRepository {
     override fun getAllUsers(): List<UserResponse> = TODO("Not yet implemented")
 
-    override fun getUserById(id: Int): UserResponse? {
+    override fun getUserById(id: Int): UserResponse {
         return UserTable
             .selectAll()
             .where { UserTable.id eq id }
@@ -22,12 +22,13 @@ class UserRepositoryImpl : UserRepository {
                     phoneNumber = it[UserTable.phoneNumber],
                     password = it[UserTable.password],
                     salt = it[UserTable.salt],
+                    isAdmin = it[UserTable.isAdmin],
                 )
             }
-            .firstOrNull()
+            .first()
     }
 
-    override fun getUserByUsername(username: String): UserResponse? {
+    override fun getUserByUsername(username: String): UserResponse {
         return UserTable
             .selectAll()
             .where { UserTable.username eq username }
@@ -39,12 +40,13 @@ class UserRepositoryImpl : UserRepository {
                     phoneNumber = it[UserTable.phoneNumber],
                     password = it[UserTable.password],
                     salt = it[UserTable.salt],
+                    isAdmin = it[UserTable.isAdmin],
                 )
             }
-            .firstOrNull()
+            .first()
     }
 
-    override fun getUserByEmail(email: String): UserResponse? {
+    override fun getUserByEmail(email: String): UserResponse {
         return UserTable
             .selectAll()
             .where { UserTable.email eq email }
@@ -56,9 +58,10 @@ class UserRepositoryImpl : UserRepository {
                     phoneNumber = it[UserTable.phoneNumber],
                     password = it[UserTable.password],
                     salt = it[UserTable.salt],
+                    isAdmin = it[UserTable.isAdmin],
                 )
             }
-            .firstOrNull()
+            .first()
     }
 
     override fun getUserPaymentMethods(userId: Int): List<UserPaymentMethodResponse> {

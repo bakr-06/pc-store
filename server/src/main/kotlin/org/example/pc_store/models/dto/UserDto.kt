@@ -11,6 +11,7 @@ data class UserResponse(
     val phoneNumber: String,
     val password: String,
     val salt: String,
+    val isAdmin: Boolean,
 )
 
 @Serializable

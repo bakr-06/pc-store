@@ -50,7 +50,8 @@ fun Application.userRoutes(
                 get {
                     val principal = call.principal<JWTPrincipal>()!!
                     val userId = principal.payload.getClaim("userId").asInt()
-                    call.respondText("Hello, $userId!")
+                    val user = userService.getUserById(userId)
+                    call.respond(HttpStatusCode.OK, user.toString())
                 }
 //            /**
 //             * Change user information
