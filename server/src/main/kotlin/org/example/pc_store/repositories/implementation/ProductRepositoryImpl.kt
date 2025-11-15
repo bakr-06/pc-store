@@ -1,26 +1,12 @@
 package org.example.pc_store.repositories.implementation
 
-import org.example.pc_store.models.db.ProductConfigurationTable
-import org.example.pc_store.models.db.ProductItemTable
-import org.example.pc_store.models.db.ProductTable
-import org.example.pc_store.models.db.UserReviewTable
+import org.example.pc_store.dto.*
+import org.example.pc_store.models.db.*
 import org.example.pc_store.models.db.UserReviewTable.orderedProductId
 import org.example.pc_store.models.db.UserReviewTable.ratingValue
-import org.example.pc_store.models.db.VariationOptionTable
-import org.example.pc_store.models.db.VariationTable
-import org.example.pc_store.models.dto.ProductDetailsResponse
-import org.example.pc_store.models.dto.ProductRequest
-import org.example.pc_store.models.dto.ProductResponse
-import org.example.pc_store.models.dto.ReviewRequest
-import org.example.pc_store.models.dto.ReviewResponse
-import org.example.pc_store.models.dto.VariationDto
-import org.example.pc_store.models.dto.toProductResponse
 import org.example.pc_store.repositories.ProductRepository
-import org.jetbrains.exposed.sql.JoinType
+import org.jetbrains.exposed.sql.*
 import org.jetbrains.exposed.sql.SqlExpressionBuilder.eq
-import org.jetbrains.exposed.sql.deleteWhere
-import org.jetbrains.exposed.sql.insert
-import org.jetbrains.exposed.sql.selectAll
 import java.math.BigDecimal
 
 class ProductRepositoryImpl : ProductRepository {
@@ -152,4 +138,14 @@ class ProductRepositoryImpl : ProductRepository {
     }
 
     override fun deleteReview(id: Int) = UserReviewTable.deleteWhere { UserReviewTable.id eq id }
+    private fun Query.toProductResponse(): List<ProductResponse> = this.map {
+        ProductResponse(
+            id = it[ProductTable.id].value,
+            categoryId = it[ProductTable.categoryId].value,
+            name = it[ProductTable.name],
+            description = it[ProductTable.description],
+            price = it[ProductItemTable.price],
+            stockStatus = it[ProductItemTable.quantity] > 0
+        )
+    }
 }

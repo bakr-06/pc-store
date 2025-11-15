@@ -9,7 +9,12 @@ import io.ktor.server.plugins.BadRequestException
 import io.ktor.server.request.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
-import org.example.pc_store.models.dto.*
+import org.example.pc_store.dto.ShoppingCartRequest
+import org.example.pc_store.dto.UserAddressRequest
+import org.example.pc_store.dto.UserLoginRequest
+import org.example.pc_store.dto.UserPaymentMethodRequest
+import org.example.pc_store.dto.UserSignupRequest
+import org.example.pc_store.dto.validate
 import org.example.pc_store.services.AuthService
 import org.example.pc_store.services.OrderService
 import org.example.pc_store.services.ShoppingCartService

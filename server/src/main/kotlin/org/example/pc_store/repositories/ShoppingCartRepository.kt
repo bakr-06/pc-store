@@ -1,7 +1,7 @@
 package org.example.pc_store.repositories
 
-import org.example.pc_store.models.dto.ShoppingCartRequest
-import org.example.pc_store.models.dto.ShoppingCartResponse
+import org.example.pc_store.dto.ShoppingCartRequest
+import org.example.pc_store.dto.ShoppingCartResponse
 
 interface ShoppingCartRepository {
 

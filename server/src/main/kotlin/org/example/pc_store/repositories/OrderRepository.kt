@@ -1,7 +1,7 @@
 package org.example.pc_store.repositories
 
-import org.example.pc_store.models.dto.OrderRequest
-import org.example.pc_store.models.dto.OrderResponse
+import org.example.pc_store.dto.OrderRequest
+import org.example.pc_store.dto.OrderResponse
 
 interface OrderRepository {
 

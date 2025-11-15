@@ -2,9 +2,9 @@ package org.example.pc_store.repositories.implementation
 
 import org.example.pc_store.models.db.ShoppingCartTable
 import org.example.pc_store.models.db.ShoppingCartItemTable
-import org.example.pc_store.models.dto.ShoppingCartItemResponse
-import org.example.pc_store.models.dto.ShoppingCartRequest
-import org.example.pc_store.models.dto.ShoppingCartResponse
+import org.example.pc_store.dto.ShoppingCartItemResponse
+import org.example.pc_store.dto.ShoppingCartRequest
+import org.example.pc_store.dto.ShoppingCartResponse
 import org.example.pc_store.repositories.ShoppingCartRepository
 import org.jetbrains.exposed.sql.SqlExpressionBuilder.eq
 import org.jetbrains.exposed.sql.deleteWhere

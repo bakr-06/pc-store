@@ -1,6 +1,7 @@
-package org.example.pc_store.models.dto
+package org.example.pc_store.dto
 
 import kotlinx.serialization.Serializable
+
 
 @Serializable
 data class ReviewResponse(

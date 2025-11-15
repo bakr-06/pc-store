@@ -3,7 +3,7 @@ package org.example.pc_store.repositories.implementation
 import org.example.pc_store.models.db.ProductCategoryTable
 import org.example.pc_store.models.db.ProductCategoryTable.categoryName
 import org.example.pc_store.models.db.ProductCategoryTable.parentCategoryId
-import org.example.pc_store.models.dto.CategoryDto
+import org.example.pc_store.dto.CategoryDto
 import org.example.pc_store.repositories.CategoryRepository
 import org.jetbrains.exposed.sql.SqlExpressionBuilder.eq
 import org.jetbrains.exposed.sql.deleteWhere

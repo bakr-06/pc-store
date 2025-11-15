@@ -1,6 +1,6 @@
 package org.example.pc_store.services
 
-import org.example.pc_store.models.dto.CategoryDto
+import org.example.pc_store.dto.CategoryDto
 import org.example.pc_store.repositories.CategoryRepository
 import org.jetbrains.exposed.sql.transactions.transaction
 

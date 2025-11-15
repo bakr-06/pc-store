@@ -1,8 +1,8 @@
 package org.example.pc_store.services
 
 import org.example.pc_store.JwtConfig
-import org.example.pc_store.models.dto.UserLoginRequest
-import org.example.pc_store.models.dto.UserSignupRequest
+import org.example.pc_store.dto.UserLoginRequest
+import org.example.pc_store.dto.UserSignupRequest
 import org.example.pc_store.repositories.UserRepository
 import org.jetbrains.exposed.sql.transactions.transaction
 
