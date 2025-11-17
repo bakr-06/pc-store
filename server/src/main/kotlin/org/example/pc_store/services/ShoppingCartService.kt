@@ -1,8 +1,8 @@
 package org.example.pc_store.services
 
 import io.ktor.server.plugins.BadRequestException
-import org.example.pc_store.dto.ShoppingCartRequest
-import org.example.pc_store.dto.ShoppingCartResponse
+import org.example.pc_store.models.dto.ShoppingCartRequest
+import org.example.pc_store.models.dto.ShoppingCartResponse
 import org.example.pc_store.repositories.ShoppingCartRepository
 import org.jetbrains.exposed.exceptions.ExposedSQLException
 import org.jetbrains.exposed.sql.transactions.transaction

@@ -1,4 +1,4 @@
-package org.example.pc_store.dto
+package org.example.pc_store.models.dto
 
 import kotlinx.datetime.LocalDate
 import kotlinx.serialization.Serializable

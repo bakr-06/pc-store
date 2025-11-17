@@ -1,14 +1,14 @@
 package org.example.pc_store.repositories.implementation
 
-import org.example.pc_store.dto.AddressResponse
-import org.example.pc_store.dto.CountryDto
-import org.example.pc_store.dto.PaymentTypeDto
-import org.example.pc_store.dto.UserAddressRequest
-import org.example.pc_store.dto.UserAddressResponse
-import org.example.pc_store.dto.UserPaymentMethodRequest
-import org.example.pc_store.dto.UserPaymentMethodResponse
-import org.example.pc_store.dto.UserResponse
-import org.example.pc_store.dto.UserSignupRequest
+import org.example.pc_store.models.dto.AddressResponse
+import org.example.pc_store.models.dto.CountryDto
+import org.example.pc_store.models.dto.PaymentTypeDto
+import org.example.pc_store.models.dto.UserAddressRequest
+import org.example.pc_store.models.dto.UserAddressResponse
+import org.example.pc_store.models.dto.UserPaymentMethodRequest
+import org.example.pc_store.models.dto.UserPaymentMethodResponse
+import org.example.pc_store.models.dto.UserResponse
+import org.example.pc_store.models.dto.UserSignupRequest
 import org.example.pc_store.models.db.*
 import org.example.pc_store.repositories.UserRepository
 import org.jetbrains.exposed.exceptions.ExposedSQLException

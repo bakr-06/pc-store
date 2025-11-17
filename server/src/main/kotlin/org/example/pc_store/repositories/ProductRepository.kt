@@ -1,10 +1,10 @@
 package org.example.pc_store.repositories
 
-import org.example.pc_store.dto.ProductDetailsResponse
-import org.example.pc_store.dto.ProductRequest
-import org.example.pc_store.dto.ProductResponse
-import org.example.pc_store.dto.ReviewRequest
-import org.example.pc_store.dto.ReviewResponse
+import org.example.pc_store.models.dto.ProductDetailsResponse
+import org.example.pc_store.models.dto.ProductRequest
+import org.example.pc_store.models.dto.ProductResponse
+import org.example.pc_store.models.dto.ReviewRequest
+import org.example.pc_store.models.dto.ReviewResponse
 
 interface ProductRepository {
 

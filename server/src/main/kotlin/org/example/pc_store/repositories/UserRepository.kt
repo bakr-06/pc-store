@@ -1,11 +1,11 @@
 package org.example.pc_store.repositories
 
-import org.example.pc_store.dto.UserAddressRequest
-import org.example.pc_store.dto.UserAddressResponse
-import org.example.pc_store.dto.UserPaymentMethodRequest
-import org.example.pc_store.dto.UserPaymentMethodResponse
-import org.example.pc_store.dto.UserResponse
-import org.example.pc_store.dto.UserSignupRequest
+import org.example.pc_store.models.dto.UserAddressRequest
+import org.example.pc_store.models.dto.UserAddressResponse
+import org.example.pc_store.models.dto.UserPaymentMethodRequest
+import org.example.pc_store.models.dto.UserPaymentMethodResponse
+import org.example.pc_store.models.dto.UserResponse
+import org.example.pc_store.models.dto.UserSignupRequest
 
 interface UserRepository {
 

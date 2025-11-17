@@ -1,7 +1,7 @@
 package org.example.pc_store.services
 
-import org.example.pc_store.dto.OrderRequest
-import org.example.pc_store.dto.OrderResponse
+import org.example.pc_store.models.dto.OrderRequest
+import org.example.pc_store.models.dto.OrderResponse
 import org.example.pc_store.repositories.OrderRepository
 import org.jetbrains.exposed.sql.transactions.transaction
 

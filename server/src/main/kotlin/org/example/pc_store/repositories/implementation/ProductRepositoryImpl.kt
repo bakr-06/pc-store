@@ -1,9 +1,14 @@
 package org.example.pc_store.repositories.implementation
 
-import org.example.pc_store.dto.*
 import org.example.pc_store.models.db.*
 import org.example.pc_store.models.db.UserReviewTable.orderedProductId
 import org.example.pc_store.models.db.UserReviewTable.ratingValue
+import org.example.pc_store.models.dto.ProductDetailsResponse
+import org.example.pc_store.models.dto.ProductRequest
+import org.example.pc_store.models.dto.ProductResponse
+import org.example.pc_store.models.dto.ReviewRequest
+import org.example.pc_store.models.dto.ReviewResponse
+import org.example.pc_store.models.dto.VariationDto
 import org.example.pc_store.repositories.ProductRepository
 import org.jetbrains.exposed.sql.*
 import org.jetbrains.exposed.sql.SqlExpressionBuilder.eq

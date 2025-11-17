@@ -1,6 +1,6 @@
 package org.example.pc_store.repositories
 
-import org.example.pc_store.dto.CategoryDto
+import org.example.pc_store.models.dto.CategoryDto
 
 interface CategoryRepository {
 

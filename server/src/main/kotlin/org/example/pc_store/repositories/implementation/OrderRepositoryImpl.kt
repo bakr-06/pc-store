@@ -1,15 +1,15 @@
 package org.example.pc_store.repositories.implementation
 
 import kotlinx.datetime.LocalDate
-import org.example.pc_store.dto.AddressResponse
-import org.example.pc_store.dto.CountryDto
-import org.example.pc_store.dto.OrderRequest
-import org.example.pc_store.dto.OrderResponse
-import org.example.pc_store.dto.OrderStatusDto
-import org.example.pc_store.dto.PaymentTypeDto
-import org.example.pc_store.dto.ShippingMethodResponse
-import org.example.pc_store.dto.UserPaymentMethodResponse
-import org.example.pc_store.dto.UserResponse
+import org.example.pc_store.models.dto.AddressResponse
+import org.example.pc_store.models.dto.CountryDto
+import org.example.pc_store.models.dto.OrderRequest
+import org.example.pc_store.models.dto.OrderResponse
+import org.example.pc_store.models.dto.OrderStatusDto
+import org.example.pc_store.models.dto.PaymentTypeDto
+import org.example.pc_store.models.dto.ShippingMethodResponse
+import org.example.pc_store.models.dto.UserPaymentMethodResponse
+import org.example.pc_store.models.dto.UserResponse
 import org.example.pc_store.models.db.*
 import org.example.pc_store.repositories.OrderRepository
 import org.jetbrains.exposed.sql.*

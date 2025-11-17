@@ -9,8 +9,8 @@ import io.ktor.server.plugins.BadRequestException
 import io.ktor.server.request.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
-import org.example.pc_store.dto.ProductRequest
-import org.example.pc_store.dto.ReviewRequest
+import org.example.pc_store.models.dto.ProductRequest
+import org.example.pc_store.models.dto.ReviewRequest
 import org.example.pc_store.services.ProductService
 
 fun Application.productRoutes(productService: ProductService) {
