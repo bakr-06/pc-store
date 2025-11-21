@@ -150,7 +150,7 @@ class ProductRepositoryImpl : ProductRepository {
             name = it[ProductTable.name],
             description = it[ProductTable.description],
             price = it[ProductItemTable.price],
-            stockStatus = it[ProductItemTable.quantity] > 0
+            stock = it[ProductItemTable.quantity]
         )
     }
 }
