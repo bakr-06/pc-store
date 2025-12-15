@@ -2,6 +2,7 @@ package org.example.pc_store.products.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import io.github.aakira.napier.Napier
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import org.example.pc_store.core.onFailure
@@ -20,7 +21,6 @@ class ProductsViewModel(private val repository: ProductsRepository) : ViewModel(
         )
 
     fun loadProducts() {
-        println("loading products")
         _state.update {
             it.copy(isLoading = true)
         }
@@ -33,7 +33,7 @@ class ProductsViewModel(private val repository: ProductsRepository) : ViewModel(
                 }
                 .onFailure { error ->
                     _state.update { it.copy(isLoading = false) }
-                    println("failed to load products $error")
+                    Napier.e("Error while fetching products from API: $error")
                 }
         }
     }
