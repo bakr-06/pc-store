@@ -8,7 +8,7 @@ import io.ktor.client.plugins.logging.*
 import io.ktor.serialization.kotlinx.json.*
 import kotlinx.serialization.json.Json
 import org.example.pc_store.products.data.repository.ProductsRepository
-import org.example.pc_store.products.data.repository.implementation.MockProductsRepositoryImpl
+import org.example.pc_store.products.data.repository.implementation.ProductsRepositoryImpl
 import org.example.pc_store.products.presentation.ProductsViewModel
 import org.koin.core.module.dsl.bind
 import org.koin.core.module.dsl.singleOf
@@ -40,6 +40,6 @@ val appModule = module {
             }
         }
     }
-    singleOf(::MockProductsRepositoryImpl) { bind<ProductsRepository>() }
+    singleOf(::ProductsRepositoryImpl) { bind<ProductsRepository>() }
     viewModelOf(::ProductsViewModel)
 }
